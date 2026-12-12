@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>飞书作品库关系图与数据样例</title><meta name="description" content="三套飞书多维表格的关系图与去标识化真实数据样例">
+<meta name="documentation-release" content="20261212-082210">
+<style>
+:root{--ink:#17292c;--muted:#465a60;--line:#d8e2df;--accent:#11655c;--paper:#f6faf8;--white:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:2px solid #187f73;outline-offset:4px}
+.frame{width:min(1230px,calc(100% - 40px));margin:auto}header{background:#163d3b;color:#fff;padding:55px 0 43px}header a{color:white}header p{margin:.5em 0 0;color:#dbecea}
+h1{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:0;font-weight:755;letter-spacing:-.025em}h2{margin:.25rem 0 1.15rem;font-size:2rem;line-height:1.18}h3{margin:1.6rem 0 .6rem;font-size:1.25rem}
+nav{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0}nav a{text-decoration:none;padding:8px 13px;border:1px solid #78a9a2;border-radius:6px}nav small{margin-left:.25rem;color:#dbecea}
+main{padding-top:28px;padding-bottom:48px}.note{padding:13px 19px;background:#e8f2ee;border-left:4px solid #4d8a7b}.note p{margin:.35rem 0;color:#234b46}
+.base{margin-top:38px;padding-top:16px;border-top:1px solid var(--line);scroll-margin-top:16px}figure{margin:0}.chart{border:1px solid var(--line);background:var(--white);border-radius:8px;overflow:hidden}.chart img{display:block;width:100%;min-width:650px;height:auto;padding:14px}
+figcaption{padding:8px 15px;display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);font-size:.88rem}.scroll{overflow-x:auto}
+.source{margin-top:8px}.source summary{font-size:.9rem;color:var(--accent);cursor:pointer}pre{background:#eaf0ee;overflow:auto;padding:14px;border-radius:6px}
+.table-links{display:flex;gap:6px 16px;flex-wrap:wrap;margin-bottom:.8rem;font-size:.95rem}.sample{border:1px solid var(--line);border-radius:7px;margin:8px 0;background:var(--white);scroll-margin-top:16px}
+.sample summary{padding:11px 14px;cursor:pointer;font-weight:650}.sample summary small{display:inline-block;font-weight:400;color:var(--muted);margin-left:11px}.sample[open] summary{border-bottom:1px solid var(--line)}.sample-content{padding:.2rem 14px 14px}.sample-content p{margin:.6em 0;color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{padding:7px 11px;text-align:left;border-bottom:1px solid #e4ebe9}thead{background:#edf5f2}tbody tr:nth-child(even){background:#f9fbfa}tbody tr:last-child td{border-bottom:0}
+@media(max-width:600px){.frame{width:calc(100% - 24px)}header{padding:39px 0 31px}.chart img{min-width:620px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header><div class="frame"><h1>飞书作品库关系图与数据样例</h1><p>2026 年 12 月 12 日快照 · 19 张源表 · 184 条去标识化样例</p>
+  <nav aria-label="业务线"><a href="#work20">2.0 <small>7 张表</small></a><a href="#xinda">信达 <small>7 张表</small></a><a href="#xinlitai">信立泰 <small>5 张表</small></a></nav></div></header>
+<main class="frame"><aside class="note" aria-label="范围和排序说明">
+  <p>主表来自北京时间 11 月 12 日至 12 月 12 日的近一月 SQLite，关联表来自同一份快照。每表最多显示 10 条，排序依据写在表内。</p>
+  <p>样例使用真实记录的可公开业务状态、统计值和关联数量。样例序号只是本页顺序，时间列显示到日期。同一时点按可用自动编号及原始行序排序。</p>
+  <p>关系线来自飞书字段定义。合并的关系标签保留关联类型，详细字段方向和查找规则见 <a href="relationships.html">关系字段清单</a>。</p></aside>
+<section id="work20" class="base">
+          <h2>2.0</h2>
+          <figure class="chart"><div class="scroll"><img src="work20.svg" alt="2.0的飞书表关系图"></div>
+            <figcaption><a href="work20.svg" target="_blank" rel="noopener">查看原尺寸</a><a href="work20.mmd">Mermaid 源文件</a></figcaption></figure>
+          <details class="source"><summary>查看 Mermaid 源码</summary><pre><code>erDiagram
+    direction TB
+    %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
+    work[&quot;作品信息库&quot;] {
+        id 源记录标识 PK
+        autonumber 作品ID
+        text 作品标题
+        select 作品进度
+        text 作品抖音ID
+        datetime 发布日期
+    }
+    creator[&quot;创作者信息库&quot;] {
+        id 源记录标识 PK
+        autonumber 医生ID
+        text 医生姓名
+        text 抖音ID
+        formula 医生展示名称
+    }
+    staff[&quot;工作人员管理表&quot;] {
+        id 源记录标识 PK
+        autonumber 员工ID
+        select 职能范围
+        select 当前状态
+    }
+    project[&quot;商业项目管理表&quot;] {
+        id 源记录标识 PK
+        autonumber 项目ID
+        text 项目名称
+        text 企业客户
+    }
+    videoDaily[&quot;抖音视频日度信息汇总&quot;] {
+        id 源记录标识 PK
+        text 视频编号
+        datetime 数据日期
+        datetime 发布时间
+        number 点赞量
+    }
+    creatorDaily[&quot;创作者抖音日度信息&quot;] {
+        id 源记录标识 PK
+        text 博主ID
+        datetime 数据日期
+        number 粉丝数
+        number 获赞数
+    }
+    creatorMonitor[&quot;科普视频-创作者数据监控&quot;] {
+        id 源记录标识 PK
+        text 博主编号
+        text 博主名称
+        text 认证信息
+    }
+
+    work |o..o| creator : &quot;作者关联&quot;
+    work }o..o| project : &quot;项目关联&quot;
+    work }o..o| staff : &quot;运营／文案／剪辑&quot;
+    work }o..o| work : &quot;父记录系列&quot;
+    work }o..o{ videoDaily : &quot;按视频编号查找点赞&quot;
+    creator }o..o| staff : &quot;创作者及各职责负责人&quot;
+    creator }o..o{ creatorDaily : &quot;粉丝互动与创作者名查找&quot;
+    creator }o..o{ creatorMonitor : &quot;昵称与认证查找&quot;
+    creatorDaily }o..o{ creatorDaily : &quot;前 1／7 日查找&quot;
+    staff }o..o| staff : &quot;父记录&quot;
+</code></pre></details>
+          <h3>各表记录</h3><div class="table-links"><a href="#work20-table-1">作品信息库</a><a href="#work20-table-2">创作者信息库</a><a href="#work20-table-3">创作者抖音日度信息</a><a href="#work20-table-4">商业项目管理表</a><a href="#work20-table-5">工作人员管理表</a><a href="#work20-table-6">抖音视频日度信息汇总</a><a href="#work20-table-7">科普视频-创作者数据监控</a></div>
+          <details id="work20-table-1" class="sample" open>
+      <summary><span>作品信息库</span><small>10 / 1,948 条 · 46 个源字段</small></summary>
+      <div class="sample-content"><p>按「最后更新时间」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="作品信息库样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">作品类型</th><th scope="col">作品进度</th><th scope="col">关联作者数</th><th scope="col">关联项目数</th><th scope="col">播放量</th></tr></thead><tbody><tr><td>01</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>4,020</td></tr><tr><td>02</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>9,490</td></tr><tr><td>03</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>3,669</td></tr><tr><td>04</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>27,893</td></tr><tr><td>05</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>4,867</td></tr><tr><td>06</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>4,785</td></tr><tr><td>07</td><td>2026-12-12</td><td>患教</td><td>已发布</td><td>1</td><td>1</td><td>13,781</td></tr><tr><td>08</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>35,462</td></tr><tr><td>09</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>6,684</td></tr><tr><td>10</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>1</td><td>0</td><td>9,093</td></tr></tbody></table></div>
+      </div></details>
+<details id="work20-table-2" class="sample">
+      <summary><span>创作者信息库</span><small>10 / 331 条 · 33 个源字段</small></summary>
+      <div class="sample-content"><p>按「最后更新时间」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="创作者信息库样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">月度更新目标条数</th><th scope="col">关联作品数</th><th scope="col">负责人关联数</th><th scope="col">运营关联数</th></tr></thead><tbody><tr><td>01</td><td>2026-12-11</td><td>8</td><td>177</td><td>1</td><td>1</td></tr><tr><td>02</td><td>2026-12-11</td><td>8</td><td>303</td><td>1</td><td>1</td></tr><tr><td>03</td><td>2026-12-11</td><td>8</td><td>143</td><td>1</td><td>1</td></tr><tr><td>04</td><td>2026-12-11</td><td>8</td><td>148</td><td>1</td><td>0</td></tr><tr><td>05</td><td>2026-12-11</td><td>8</td><td>29</td><td>0</td><td>0</td></tr><tr><td>06</td><td>2026-12-11</td><td>8</td><td>128</td><td>1</td><td>0</td></tr><tr><td>07</td><td>2026-12-11</td><td>8</td><td>118</td><td>0</td><td>0</td></tr><tr><td>08</td><td>2026-12-11</td><td>8</td><td>114</td><td>1</td><td>1</td></tr><tr><td>09</td><td>2026-12-11</td><td>8</td><td>144</td><td>1</td><td>1</td></tr><tr><td>10</td><td>2026-12-11</td><td>8</td><td>117</td><td>1</td><td>1</td></tr></tbody></table></div>
+      </div></details>
+<details id="work20-table-3" class="sample">
+      <summary><span>创作者抖音日度信息</span><small>10 / 4,406 条 · 21 个源字段</small></summary>
+      <div class="sample-content"><p>按「数据更新时间」、「数据日期」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="创作者抖音日度信息样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">粉丝数</th><th scope="col">获赞数</th><th scope="col">作品数</th><th scope="col">新增粉丝数</th></tr></thead><tbody><tr><td>01</td><td>2026-05-25</td><td>331</td><td>315</td><td>2</td><td>331</td></tr><tr><td>02</td><td>2026-05-07</td><td>19,680</td><td>95,406</td><td>294</td><td>19,680</td></tr><tr><td>03</td><td>2026-04-24</td><td>18,158</td><td>84,172</td><td>327</td><td>18,158</td></tr><tr><td>04</td><td>2026-04-24</td><td>25,208</td><td>83,976</td><td>527</td><td>25,208</td></tr><tr><td>05</td><td>2026-04-24</td><td>359,075</td><td>1,770,296</td><td>755</td><td>359,075</td></tr><tr><td>06</td><td>2026-04-24</td><td>48,539</td><td>275,383</td><td>700</td><td>48,539</td></tr><tr><td>07</td><td>2026-04-24</td><td>51,319</td><td>167,198</td><td>655</td><td>51,319</td></tr><tr><td>08</td><td>2026-04-24</td><td>7,411</td><td>74,883</td><td>112</td><td>7,411</td></tr><tr><td>09</td><td>2026-04-24</td><td>132,891</td><td>1,017,990</td><td>221</td><td>132,891</td></tr><tr><td>10</td><td>2026-04-24</td><td>3,155,161</td><td>16,987,738</td><td>760</td><td>3,155,161</td></tr></tbody></table></div>
+      </div></details>
+<details id="work20-table-4" class="sample">
+      <summary><span>商业项目管理表</span><small>10 / 219 条 · 4 个源字段</small></summary>
+      <div class="sample-content"><p>按飞书自动编号「项目ID」倒序取最近编号。</p>
+        <div class="scroll"><table aria-label="商业项目管理表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">关联作品数</th><th scope="col">已填企业客户</th></tr></thead><tbody><tr><td>01</td><td>1</td><td>已填</td></tr><tr><td>02</td><td>1</td><td>已填</td></tr><tr><td>03</td><td>3</td><td>已填</td></tr><tr><td>04</td><td>0</td><td>未填</td></tr><tr><td>05</td><td>1</td><td>已填</td></tr><tr><td>06</td><td>1</td><td>已填</td></tr><tr><td>07</td><td>1</td><td>已填</td></tr><tr><td>08</td><td>1</td><td>已填</td></tr><tr><td>09</td><td>1</td><td>已填</td></tr><tr><td>10</td><td>1</td><td>已填</td></tr></tbody></table></div>
+      </div></details>
+<details id="work20-table-5" class="sample">
+      <summary><span>工作人员管理表</span><small>10 / 29 条 · 17 个源字段</small></summary>
+      <div class="sample-content"><p>按飞书自动编号「员工ID」倒序取最近编号。</p>
+        <div class="scroll"><table aria-label="工作人员管理表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">职能范围</th><th scope="col">文案作品数</th><th scope="col">剪辑作品数</th><th scope="col">运营作品数</th></tr></thead><tbody><tr><td>01</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>02</td><td>剪辑</td><td>0</td><td>295</td><td>0</td></tr><tr><td>03</td><td>运营</td><td>0</td><td>0</td><td>0</td></tr><tr><td>04</td><td>运营</td><td>0</td><td>0</td><td>0</td></tr><tr><td>05</td><td>运营</td><td>0</td><td>0</td><td>0</td></tr><tr><td>06</td><td>剪辑</td><td>0</td><td>165</td><td>0</td></tr><tr><td>07</td><td>剪辑</td><td>0</td><td>199</td><td>0</td></tr><tr><td>08</td><td>文案</td><td>10</td><td>0</td><td>0</td></tr><tr><td>09</td><td>文案</td><td>354</td><td>0</td><td>0</td></tr><tr><td>10</td><td>文案</td><td>109</td><td>0</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+<details id="work20-table-6" class="sample">
+      <summary><span>抖音视频日度信息汇总</span><small>10 / 14,036 条 · 13 个源字段</small></summary>
+      <div class="sample-content"><p>按「数据更新时间」、「数据日期」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="抖音视频日度信息汇总样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">播放量</th><th scope="col">点赞量</th><th scope="col">评论量</th><th scope="col">转发量</th><th scope="col">收藏量</th></tr></thead><tbody><tr><td>01</td><td>2026-12-12</td><td>4,020</td><td>51</td><td>14</td><td>7</td><td>33</td></tr><tr><td>02</td><td>2026-12-12</td><td>9,490</td><td>29</td><td>0</td><td>1</td><td>10</td></tr><tr><td>03</td><td>2026-12-12</td><td>3,669</td><td>75</td><td>28</td><td>2</td><td>7</td></tr><tr><td>04</td><td>2026-12-12</td><td>27,893</td><td>571</td><td>28</td><td>148</td><td>294</td></tr><tr><td>05</td><td>2026-12-12</td><td>4,867</td><td>57</td><td>5</td><td>14</td><td>36</td></tr><tr><td>06</td><td>2026-12-12</td><td>4,785</td><td>105</td><td>4</td><td>18</td><td>28</td></tr><tr><td>07</td><td>2026-12-12</td><td>13,781</td><td>834</td><td>36</td><td>126</td><td>175</td></tr><tr><td>08</td><td>2026-12-12</td><td>15,387</td><td>1,264</td><td>44</td><td>183</td><td>558</td></tr><tr><td>09</td><td>2026-12-12</td><td>284,701</td><td>3,328</td><td>123</td><td>635</td><td>2,284</td></tr><tr><td>10</td><td>2026-12-12</td><td>9,899</td><td>285</td><td>27</td><td>24</td><td>60</td></tr></tbody></table></div>
+      </div></details>
+<details id="work20-table-7" class="sample">
+      <summary><span>科普视频-创作者数据监控</span><small>10 / 184 条 · 28 个源字段</small></summary>
+      <div class="sample-content"><p>按「数据更新时间」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="科普视频-创作者数据监控样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">粉丝数</th><th scope="col">作品数</th><th scope="col">获赞总数</th><th scope="col">新增作品数</th></tr></thead><tbody><tr><td>01</td><td>2026-05-25</td><td>331</td><td>2</td><td>315</td><td>0</td></tr><tr><td>02</td><td>2026-05-07</td><td>19,680</td><td>294</td><td>95,406</td><td>0</td></tr><tr><td>03</td><td>2026-04-30</td><td>9,615,359</td><td>785</td><td>180,365,745</td><td>0</td></tr><tr><td>04</td><td>2026-04-30</td><td>6,353,350</td><td>278</td><td>88,130,929</td><td>1</td></tr><tr><td>05</td><td>2026-04-30</td><td>647,948</td><td>91</td><td>8,328,295</td><td>0</td></tr><tr><td>06</td><td>2026-04-30</td><td>5,170,134</td><td>451</td><td>76,610,022</td><td>1</td></tr><tr><td>07</td><td>2026-04-30</td><td>413,177</td><td>465</td><td>1,888,457</td><td>0</td></tr><tr><td>08</td><td>2026-04-30</td><td>64,163</td><td>391</td><td>665,808</td><td>0</td></tr><tr><td>09</td><td>2026-04-30</td><td>3,586,782</td><td>620</td><td>11,064,558</td><td>0</td></tr><tr><td>10</td><td>2026-04-30</td><td>2,854</td><td>82</td><td>26,003</td><td>1</td></tr></tbody></table></div>
+      </div></details>
+        </section><section id="xinda" class="base">
+          <h2>信达</h2>
+          <figure class="chart"><div class="scroll"><img src="xinda.svg" alt="信达的飞书表关系图"></div>
+            <figcaption><a href="xinda.svg" target="_blank" rel="noopener">查看原尺寸</a><a href="xinda.mmd">Mermaid 源文件</a></figcaption></figure>
+          <details class="source"><summary>查看 Mermaid 源码</summary><pre><code>erDiagram
+    direction TB
+    %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
+    video[&quot;医生视频表&quot;] {
+        id 源记录标识 PK
+        text 视频标题
+        select 作品状态
+        select 作品类型
+        datetime 实际发布时间
+    }
+    published[&quot;已发布视频统计&quot;] {
+        id 源记录标识 PK
+        text 视频标题
+        select 数据核验状态
+        number 播放量
+        datetime 实际发布时间
+    }
+    enrollment[&quot;项目报名信息&quot;] {
+        id 源记录标识 PK
+        text 您的姓名
+        select 是否进入扶持
+        datetime 进入扶持日期
+    }
+    enrollmentTwo[&quot;第二期项目报名信息&quot;] {
+        id 源记录标识 PK
+        text 您的姓名
+        text 抖音号ID
+        select 是否建群
+    }
+    firstMonth[&quot;首月医生进度概览（仅建群医生）&quot;] {
+        id 源记录标识 PK
+        text 您的姓名
+        datetime 进入扶持日期
+        select 是否继续扶持
+    }
+    profile[&quot;医生抖音主页地址&quot;] {
+        id 源记录标识 PK
+        text 抖音ID
+        text 抖音昵称
+        text 主页链接
+    }
+    staff[&quot;工作人员管理表&quot;] {
+        id 源记录标识 PK
+        autonumber 员工ID
+        select 职能范围
+        select 可接作品级别
+    }
+
+    video }o..o{ enrollment : &quot;关联报名医生&quot;
+    video }o..o{ enrollmentTwo : &quot;第二期视频排期&quot;
+    video }o..o{ firstMonth : &quot;首月关联／建群日期查找&quot;
+    video }o..o{ staff : &quot;运营／文案／剪辑&quot;
+    video }o..o| video : &quot;父记录系列&quot;
+    published }o..o{ enrollment : &quot;关联报名医生&quot;
+    published }o..o{ enrollmentTwo : &quot;关联第二期医生&quot;
+    published }o..o{ firstMonth : &quot;首月关联／建群日期查找&quot;
+    published }o..o{ staff : &quot;运营／文案／剪辑&quot;
+    published }o..o{ published : &quot;父记录系列&quot;
+    enrollment }o..o{ staff : &quot;报名医生负责人&quot;
+    enrollmentTwo }o..o{ staff : &quot;第二期医生负责人&quot;
+    firstMonth }o..o{ staff : &quot;首月医生负责人&quot;
+    enrollment }o..o{ profile : &quot;报名医生主页&quot;
+    enrollmentTwo }o..o{ profile : &quot;第二期医生主页&quot;
+    firstMonth }o..o{ profile : &quot;首月医生主页&quot;
+</code></pre></details>
+          <h3>各表记录</h3><div class="table-links"><a href="#xinda-table-1">医生视频表</a><a href="#xinda-table-2">医生抖音主页地址</a><a href="#xinda-table-3">工作人员管理表</a><a href="#xinda-table-4">已发布视频统计</a><a href="#xinda-table-5">第二期项目报名信息</a><a href="#xinda-table-6">项目报名信息</a><a href="#xinda-table-7">首月医生进度概览（仅建群医生）</a></div>
+          <details id="xinda-table-1" class="sample" open>
+      <summary><span>医生视频表</span><small>10 / 271 条 · 46 个源字段</small></summary>
+      <div class="sample-content"><p>按可核验的实际发布时间或同步回读轮次取较新日期。</p>
+        <div class="scroll"><table aria-label="医生视频表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">作品类型</th><th scope="col">作品状态</th><th scope="col">发布渠道</th><th scope="col">一期报名关联数</th><th scope="col">二期报名关联数</th></tr></thead><tbody><tr><td>01</td><td>2026-12-12</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>0</td></tr><tr><td>02</td><td>2026-12-12</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>0</td></tr><tr><td>03</td><td>2026-12-12</td><td>科普</td><td>已定时</td><td>抖音</td><td>1</td><td>0</td></tr><tr><td>04</td><td>2026-12-12</td><td>科普</td><td>已定时</td><td>抖音</td><td>1</td><td>0</td></tr><tr><td>05</td><td>2026-12-12</td><td>科普</td><td>已定时</td><td>抖音</td><td>1</td><td>0</td></tr><tr><td>06</td><td>2026-12-12</td><td>科普</td><td>已定时</td><td>抖音</td><td>1</td><td>0</td></tr><tr><td>07</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>0</td></tr><tr><td>08</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>0</td></tr><tr><td>09</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>0</td></tr><tr><td>10</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinda-table-2" class="sample">
+      <summary><span>医生抖音主页地址</span><small>10 / 223 条 · 11 个源字段</small></summary>
+      <div class="sample-content"><p>按飞书自动编号「记录ID」倒序取最近编号。</p>
+        <div class="scroll"><table aria-label="医生抖音主页地址样例"><thead><tr><th scope="col">样例序号</th><th scope="col">一期报名关联数</th><th scope="col">二期报名关联数</th><th scope="col">首月概览关联数</th></tr></thead><tbody><tr><td>01</td><td>0</td><td>1</td><td>0</td></tr><tr><td>02</td><td>0</td><td>1</td><td>0</td></tr><tr><td>03</td><td>0</td><td>1</td><td>0</td></tr><tr><td>04</td><td>0</td><td>1</td><td>0</td></tr><tr><td>05</td><td>0</td><td>1</td><td>0</td></tr><tr><td>06</td><td>0</td><td>0</td><td>0</td></tr><tr><td>07</td><td>0</td><td>0</td><td>0</td></tr><tr><td>08</td><td>0</td><td>0</td><td>0</td></tr><tr><td>09</td><td>0</td><td>2</td><td>0</td></tr><tr><td>10</td><td>0</td><td>1</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinda-table-3" class="sample">
+      <summary><span>工作人员管理表</span><small>10 / 29 条 · 19 个源字段</small></summary>
+      <div class="sample-content"><p>按飞书自动编号「员工ID」倒序取最近编号。</p>
+        <div class="scroll"><table aria-label="工作人员管理表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">职能范围</th><th scope="col">文案视频数</th><th scope="col">剪辑视频数</th><th scope="col">运营视频数</th></tr></thead><tbody><tr><td>01</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>02</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>03</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>04</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>05</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>06</td><td>剪辑</td><td>0</td><td>0</td><td>0</td></tr><tr><td>07</td><td>剪辑</td><td>0</td><td>0</td><td>0</td></tr><tr><td>08</td><td>剪辑</td><td>0</td><td>20</td><td>0</td></tr><tr><td>09</td><td>文案</td><td>8</td><td>0</td><td>0</td></tr><tr><td>10</td><td>文案</td><td>378</td><td>0</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinda-table-4" class="sample">
+      <summary><span>已发布视频统计</span><small>10 / 1,924 条 · 75 个源字段</small></summary>
+      <div class="sample-content"><p>按「数据更新时间」、「核验时间」、「实际发布时间」、「视频号数据更新时间」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="已发布视频统计样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">作品类型</th><th scope="col">作品状态</th><th scope="col">发布渠道</th><th scope="col">播放量</th><th scope="col">点赞</th></tr></thead><tbody><tr><td>01</td><td>2026-12-12</td><td>患教</td><td>已发布</td><td>抖音</td><td>2,242</td><td>64</td></tr><tr><td>02</td><td>2026-12-12</td><td>患教</td><td>已发布</td><td>抖音</td><td>9,785</td><td>113</td></tr><tr><td>03</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>2,386</td><td>26</td></tr><tr><td>04</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>1,158</td><td>28</td></tr><tr><td>05</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>2,207</td><td>28</td></tr><tr><td>06</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>1,626</td><td>21</td></tr><tr><td>07</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>2,032</td><td>35</td></tr><tr><td>08</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>1,030</td><td>20</td></tr><tr><td>09</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>923</td><td>33</td></tr><tr><td>10</td><td>2026-12-12</td><td>科普</td><td>已发布</td><td>抖音</td><td>3,606</td><td>96</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinda-table-5" class="sample">
+      <summary><span>第二期项目报名信息</span><small>10 / 120 条 · 63 个源字段</small></summary>
+      <div class="sample-content"><p>按快照读取前的飞书记录变更历史倒序。</p>
+        <div class="scroll"><table aria-label="第二期项目报名信息样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">是否进入扶持</th><th scope="col">已发布视频数</th><th scope="col">精选视频数</th><th scope="col">抖音主页关联数</th></tr></thead><tbody><tr><td>01</td><td>2026-12-11</td><td>是</td><td>1</td><td>0</td><td>1</td></tr><tr><td>02</td><td>2026-12-11</td><td>是</td><td>7</td><td>4</td><td>1</td></tr><tr><td>03</td><td>2026-12-11</td><td>是</td><td>2</td><td>0</td><td>1</td></tr><tr><td>04</td><td>2026-12-11</td><td>是</td><td>5</td><td>0</td><td>1</td></tr><tr><td>05</td><td>2026-12-11</td><td>是</td><td>9</td><td>0</td><td>1</td></tr><tr><td>06</td><td>2026-12-11</td><td>是</td><td>12</td><td>0</td><td>1</td></tr><tr><td>07</td><td>2026-12-11</td><td>是</td><td>2</td><td>0</td><td>1</td></tr><tr><td>08</td><td>2026-12-11</td><td>—</td><td>6</td><td>0</td><td>1</td></tr><tr><td>09</td><td>2026-12-11</td><td>—</td><td>3</td><td>0</td><td>1</td></tr><tr><td>10</td><td>2026-12-10</td><td>是</td><td>6</td><td>0</td><td>1</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinda-table-6" class="sample">
+      <summary><span>项目报名信息</span><small>10 / 136 条 · 53 个源字段</small></summary>
+      <div class="sample-content"><p>按「最近粉丝更新时间」、「进入扶持日期」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="项目报名信息样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">是否进入扶持</th><th scope="col">已发布视频数</th><th scope="col">精选视频数</th><th scope="col">抖音主页关联数</th></tr></thead><tbody><tr><td>01</td><td>2026-12-12</td><td>是</td><td>42</td><td>14</td><td>2</td></tr><tr><td>02</td><td>2026-12-12</td><td>是</td><td>4</td><td>0</td><td>1</td></tr><tr><td>03</td><td>2026-12-12</td><td>是</td><td>29</td><td>11</td><td>1</td></tr><tr><td>04</td><td>2026-12-12</td><td>是</td><td>53</td><td>8</td><td>1</td></tr><tr><td>05</td><td>2026-12-12</td><td>是</td><td>56</td><td>2</td><td>1</td></tr><tr><td>06</td><td>2026-12-12</td><td>是</td><td>75</td><td>7</td><td>1</td></tr><tr><td>07</td><td>2026-12-12</td><td>是</td><td>60</td><td>10</td><td>1</td></tr><tr><td>08</td><td>2026-12-12</td><td>是</td><td>90</td><td>17</td><td>1</td></tr><tr><td>09</td><td>2026-12-12</td><td>是</td><td>19</td><td>1</td><td>1</td></tr><tr><td>10</td><td>2026-12-12</td><td>是</td><td>98</td><td>32</td><td>1</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinda-table-7" class="sample">
+      <summary><span>首月医生进度概览（仅建群医生）</span><small>10 / 42 条 · 55 个源字段</small></summary>
+      <div class="sample-content"><p>按「进入扶持日期」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="首月医生进度概览（仅建群医生）样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">是否进入扶持</th><th scope="col">已发布视频数</th><th scope="col">精选视频数</th><th scope="col">抖音主页关联数</th></tr></thead><tbody><tr><td>01</td><td>2026-08-17</td><td>是</td><td>23</td><td>0</td><td>1</td></tr><tr><td>02</td><td>2026-07-31</td><td>是</td><td>30</td><td>0</td><td>1</td></tr><tr><td>03</td><td>2026-07-29</td><td>是</td><td>4</td><td>0</td><td>1</td></tr><tr><td>04</td><td>2026-07-23</td><td>是</td><td>45</td><td>23</td><td>1</td></tr><tr><td>05</td><td>2026-07-14</td><td>是</td><td>33</td><td>5</td><td>1</td></tr><tr><td>06</td><td>2026-07-09</td><td>是</td><td>0</td><td>0</td><td>1</td></tr><tr><td>07</td><td>2026-07-09</td><td>是</td><td>48</td><td>12</td><td>1</td></tr><tr><td>08</td><td>2026-07-07</td><td>是</td><td>32</td><td>2</td><td>1</td></tr><tr><td>09</td><td>2026-07-07</td><td>是</td><td>26</td><td>6</td><td>1</td></tr><tr><td>10</td><td>2026-07-07</td><td>是</td><td>82</td><td>28</td><td>1</td></tr></tbody></table></div>
+      </div></details>
+        </section><section id="xinlitai" class="base">
+          <h2>信立泰</h2>
+          <figure class="chart"><div class="scroll"><img src="xinlitai.svg" alt="信立泰的飞书表关系图"></div>
+            <figcaption><a href="xinlitai.svg" target="_blank" rel="noopener">查看原尺寸</a><a href="xinlitai.mmd">Mermaid 源文件</a></figcaption></figure>
+          <details class="source"><summary>查看 Mermaid 源码</summary><pre><code>erDiagram
+    direction TB
+    %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
+    video[&quot;医生视频表&quot;] {
+        id 源记录标识 PK
+        text 视频标题
+        select 作品进度
+        select 作品类型
+        datetime 实际发布时间
+    }
+    doctor[&quot;医生信息总表&quot;] {
+        id 源记录标识 PK
+        text 您的姓名
+        text 抖音ID
+        number 已发布条数
+    }
+    monitor[&quot;W执行监控&quot;] {
+        id 源记录标识 PK
+        text 作品标题
+        text 作品进度
+        datetime 预计发布时间
+    }
+    project[&quot;商业项目管理表&quot;] {
+        id 源记录标识 PK
+        autonumber 项目ID
+        text 项目名称
+        text 企业客户
+    }
+    staff[&quot;工作人员管理表&quot;] {
+        id 源记录标识 PK
+        autonumber 员工ID
+        select 职能范围
+        select 可接作品级别
+    }
+
+    video }o..o{ doctor : &quot;作者／报名医生及来源查找&quot;
+    video }o..o{ monitor : &quot;关联执行监控&quot;
+    video }o..o{ project : &quot;项目关联&quot;
+    video }o..o{ staff : &quot;运营／文案／剪辑&quot;
+    video }o..o{ video : &quot;关联视频／父记录&quot;
+    doctor }o..o{ monitor : &quot;执行监控作者&quot;
+    doctor }o..o{ staff : &quot;报名医生负责人&quot;
+    doctor }o..o| doctor : &quot;父记录&quot;
+    monitor }o..o{ project : &quot;项目关联&quot;
+    project }o..o{ staff : &quot;创建负责人&quot;
+    staff }o..o| staff : &quot;父记录&quot;
+</code></pre></details>
+          <h3>各表记录</h3><div class="table-links"><a href="#xinlitai-table-1">医生视频表</a><a href="#xinlitai-table-2">W执行监控</a><a href="#xinlitai-table-3">医生信息总表</a><a href="#xinlitai-table-4">商业项目管理表</a><a href="#xinlitai-table-5">工作人员管理表</a></div>
+          <details id="xinlitai-table-1" class="sample" open>
+      <summary><span>医生视频表</span><small>10 / 879 条 · 106 个源字段</small></summary>
+      <div class="sample-content"><p>按「创建时间」、「数据更新时间」、「核验时间」、「实际发布时间」、「视频号实际发布时间」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="医生视频表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">作品类型</th><th scope="col">作品进度</th><th scope="col">数据核验状态</th><th scope="col">关联作者数</th><th scope="col">播放量</th></tr></thead><tbody><tr><td>01</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr><tr><td>02</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr><tr><td>03</td><td>2026-12-11</td><td>—</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr><tr><td>04</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr><tr><td>05</td><td>2026-12-11</td><td>科普</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr><tr><td>06</td><td>2026-12-11</td><td>科普</td><td>已发布</td><td>已核验</td><td>1</td><td>1,871</td></tr><tr><td>07</td><td>2026-12-11</td><td>科普</td><td>已发布</td><td>已核验</td><td>1</td><td>2,081</td></tr><tr><td>08</td><td>2026-12-11</td><td>科普</td><td>已发布</td><td>已核验</td><td>1</td><td>1,567</td></tr><tr><td>09</td><td>2026-12-11</td><td>—</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr><tr><td>10</td><td>2026-12-11</td><td>—</td><td>文案确认中</td><td>—</td><td>1</td><td>—</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinlitai-table-2" class="sample">
+      <summary><span>W执行监控</span><small>10 / 34 条 · 54 个源字段</small></summary>
+      <div class="sample-content"><p>按快照读取前的飞书记录变更历史倒序。</p>
+        <div class="scroll"><table aria-label="W执行监控样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">作品类型</th><th scope="col">作品进度</th><th scope="col">关联作者数</th><th scope="col">关联项目数</th><th scope="col">关联视频数</th></tr></thead><tbody><tr><td>01</td><td>2026-10-20</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>1</td></tr><tr><td>02</td><td>2026-10-20</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>1</td></tr><tr><td>03</td><td>2026-10-20</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>1</td></tr><tr><td>04</td><td>2026-10-20</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>1</td></tr><tr><td>05</td><td>2026-10-16</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>0</td></tr><tr><td>06</td><td>2026-10-16</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>0</td></tr><tr><td>07</td><td>2026-10-16</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>1</td></tr><tr><td>08</td><td>2026-10-16</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>0</td></tr><tr><td>09</td><td>2026-10-16</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>0</td></tr><tr><td>10</td><td>2026-10-16</td><td>其他</td><td>—</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinlitai-table-3" class="sample">
+      <summary><span>医生信息总表</span><small>10 / 18 条 · 108 个源字段</small></summary>
+      <div class="sample-content"><p>按「最近粉丝更新时间」、「进入扶持（拉群）日期」中可核验的最新时点倒序。</p>
+        <div class="scroll"><table aria-label="医生信息总表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">总视频数</th><th scope="col">精选数</th><th scope="col">关联视频数</th><th scope="col">执行监控关联数</th></tr></thead><tbody><tr><td>01</td><td>2026-12-04</td><td>17</td><td>1</td><td>74</td><td>0</td></tr><tr><td>02</td><td>2026-12-04</td><td>5</td><td>0</td><td>43</td><td>4</td></tr><tr><td>03</td><td>2026-12-04</td><td>30</td><td>5</td><td>121</td><td>0</td></tr><tr><td>04</td><td>2026-12-04</td><td>18</td><td>0</td><td>68</td><td>1</td></tr><tr><td>05</td><td>2026-12-04</td><td>18</td><td>0</td><td>67</td><td>0</td></tr><tr><td>06</td><td>2026-12-04</td><td>13</td><td>0</td><td>60</td><td>4</td></tr><tr><td>07</td><td>2026-12-04</td><td>11</td><td>4</td><td>72</td><td>4</td></tr><tr><td>08</td><td>2026-12-04</td><td>3</td><td>0</td><td>30</td><td>4</td></tr><tr><td>09</td><td>2026-12-04</td><td>7</td><td>0</td><td>39</td><td>4</td></tr><tr><td>10</td><td>2026-12-04</td><td>16</td><td>0</td><td>42</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinlitai-table-4" class="sample">
+      <summary><span>商业项目管理表</span><small>4 / 4 条 · 8 个源字段</small></summary>
+      <div class="sample-content"><p>按「创建时间」中可核验的最新时点倒序。 全表可读记录共 4 条，已全部展示。</p>
+        <div class="scroll"><table aria-label="商业项目管理表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">排序日期</th><th scope="col">关联作品数</th><th scope="col">执行监控关联数</th><th scope="col">已填企业客户</th></tr></thead><tbody><tr><td>01</td><td>2026-10-15</td><td>0</td><td>0</td><td>已填</td></tr><tr><td>02</td><td>2026-10-15</td><td>0</td><td>0</td><td>已填</td></tr><tr><td>03</td><td>2026-10-15</td><td>0</td><td>0</td><td>已填</td></tr><tr><td>04</td><td>2026-10-15</td><td>0</td><td>0</td><td>已填</td></tr></tbody></table></div>
+      </div></details>
+<details id="xinlitai-table-5" class="sample">
+      <summary><span>工作人员管理表</span><small>10 / 22 条 · 15 个源字段</small></summary>
+      <div class="sample-content"><p>按飞书自动编号「员工ID」倒序取最近编号。</p>
+        <div class="scroll"><table aria-label="工作人员管理表样例"><thead><tr><th scope="col">样例序号</th><th scope="col">职能范围</th><th scope="col">文案视频数</th><th scope="col">剪辑视频数</th><th scope="col">运营视频数</th></tr></thead><tbody><tr><td>01</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>02</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>03</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>04</td><td>—</td><td>0</td><td>0</td><td>0</td></tr><tr><td>05</td><td>运营</td><td>0</td><td>0</td><td>500</td></tr><tr><td>06</td><td>剪辑</td><td>0</td><td>120</td><td>0</td></tr><tr><td>07</td><td>剪辑</td><td>0</td><td>135</td><td>0</td></tr><tr><td>08</td><td>文案</td><td>1</td><td>0</td><td>0</td></tr><tr><td>09</td><td>文案</td><td>2</td><td>0</td><td>0</td></tr><tr><td>10</td><td>文案</td><td>426</td><td>0</td><td>0</td></tr></tbody></table></div>
+      </div></details>
+        </section>
+</main><script>
+function revealSample() {const id=location.hash.slice(1);const item=document.getElementById(id);if(item?.matches('details.sample')){item.open=true;item.scrollIntoView()}}
+addEventListener('hashchange',revealSample);revealSample();
+</script></body></html>

@@ -1,0 +1,64 @@
+erDiagram
+    direction TB
+    %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
+    video["医生视频表"] {
+        id 源记录标识 PK
+        text 视频标题
+        select 作品状态
+        select 作品类型
+        datetime 实际发布时间
+    }
+    published["已发布视频统计"] {
+        id 源记录标识 PK
+        text 视频标题
+        select 数据核验状态
+        number 播放量
+        datetime 实际发布时间
+    }
+    enrollment["项目报名信息"] {
+        id 源记录标识 PK
+        text 您的姓名
+        select 是否进入扶持
+        datetime 进入扶持日期
+    }
+    enrollmentTwo["第二期项目报名信息"] {
+        id 源记录标识 PK
+        text 您的姓名
+        text 抖音号ID
+        select 是否建群
+    }
+    firstMonth["首月医生进度概览（仅建群医生）"] {
+        id 源记录标识 PK
+        text 您的姓名
+        datetime 进入扶持日期
+        select 是否继续扶持
+    }
+    profile["医生抖音主页地址"] {
+        id 源记录标识 PK
+        text 抖音ID
+        text 抖音昵称
+        text 主页链接
+    }
+    staff["工作人员管理表"] {
+        id 源记录标识 PK
+        autonumber 员工ID
+        select 职能范围
+        select 可接作品级别
+    }
+
+    video }o..o{ enrollment : "关联报名医生"
+    video }o..o{ enrollmentTwo : "第二期视频排期"
+    video }o..o{ firstMonth : "首月关联／建群日期查找"
+    video }o..o{ staff : "运营／文案／剪辑"
+    video }o..o| video : "父记录系列"
+    published }o..o{ enrollment : "关联报名医生"
+    published }o..o{ enrollmentTwo : "关联第二期医生"
+    published }o..o{ firstMonth : "首月关联／建群日期查找"
+    published }o..o{ staff : "运营／文案／剪辑"
+    published }o..o{ published : "父记录系列"
+    enrollment }o..o{ staff : "报名医生负责人"
+    enrollmentTwo }o..o{ staff : "第二期医生负责人"
+    firstMonth }o..o{ staff : "首月医生负责人"
+    enrollment }o..o{ profile : "报名医生主页"
+    enrollmentTwo }o..o{ profile : "第二期医生主页"
+    firstMonth }o..o{ profile : "首月医生主页"

@@ -1,0 +1,46 @@
+erDiagram
+    direction TB
+    %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
+    video["医生视频表"] {
+        id 源记录标识 PK
+        text 视频标题
+        select 作品进度
+        select 作品类型
+        datetime 实际发布时间
+    }
+    doctor["医生信息总表"] {
+        id 源记录标识 PK
+        text 您的姓名
+        text 抖音ID
+        number 已发布条数
+    }
+    monitor["W执行监控"] {
+        id 源记录标识 PK
+        text 作品标题
+        text 作品进度
+        datetime 预计发布时间
+    }
+    project["商业项目管理表"] {
+        id 源记录标识 PK
+        autonumber 项目ID
+        text 项目名称
+        text 企业客户
+    }
+    staff["工作人员管理表"] {
+        id 源记录标识 PK
+        autonumber 员工ID
+        select 职能范围
+        select 可接作品级别
+    }
+
+    video }o..o{ doctor : "作者／报名医生及来源查找"
+    video }o..o{ monitor : "关联执行监控"
+    video }o..o{ project : "项目关联"
+    video }o..o{ staff : "运营／文案／剪辑"
+    video }o..o{ video : "关联视频／父记录"
+    doctor }o..o{ monitor : "执行监控作者"
+    doctor }o..o{ staff : "报名医生负责人"
+    doctor }o..o| doctor : "父记录"
+    monitor }o..o{ project : "项目关联"
+    project }o..o{ staff : "创建负责人"
+    staff }o..o| staff : "父记录"

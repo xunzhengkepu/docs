@@ -1,0 +1,61 @@
+erDiagram
+    direction TB
+    %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
+    work["作品信息库"] {
+        id 源记录标识 PK
+        autonumber 作品ID
+        text 作品标题
+        select 作品进度
+        text 作品抖音ID
+        datetime 发布日期
+    }
+    creator["创作者信息库"] {
+        id 源记录标识 PK
+        autonumber 医生ID
+        text 医生姓名
+        text 抖音ID
+        formula 医生展示名称
+    }
+    staff["工作人员管理表"] {
+        id 源记录标识 PK
+        autonumber 员工ID
+        select 职能范围
+        select 当前状态
+    }
+    project["商业项目管理表"] {
+        id 源记录标识 PK
+        autonumber 项目ID
+        text 项目名称
+        text 企业客户
+    }
+    videoDaily["抖音视频日度信息汇总"] {
+        id 源记录标识 PK
+        text 视频编号
+        datetime 数据日期
+        datetime 发布时间
+        number 点赞量
+    }
+    creatorDaily["创作者抖音日度信息"] {
+        id 源记录标识 PK
+        text 博主ID
+        datetime 数据日期
+        number 粉丝数
+        number 获赞数
+    }
+    creatorMonitor["科普视频-创作者数据监控"] {
+        id 源记录标识 PK
+        text 博主编号
+        text 博主名称
+        text 认证信息
+    }
+
+    work |o..o| creator : "作者关联"
+    work }o..o| project : "项目关联"
+    work }o..o| staff : "运营／文案／剪辑"
+    work }o..o| work : "父记录系列"
+    work }o..o{ videoDaily : "按视频编号查找点赞"
+    creator }o..o| staff : "创作者及各职责负责人"
+    creator }o..o{ creatorDaily : "粉丝互动与创作者名查找"
+    creator }o..o{ creatorMonitor : "昵称与认证查找"
+    creatorDaily }o..o{ creatorDaily : "前 1／7 日查找"
+    staff }o..o| staff : "父记录"
