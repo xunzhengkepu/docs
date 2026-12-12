@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>飞书作品库关系图与数据样例</title><meta name="description" content="三套飞书多维表格的关系图与去标识化真实数据样例">
-<meta name="documentation-release" content="20261212-083434-fields">
+<meta name="documentation-release" content="20261212-085645-full-diagrams">
 <style>
 :root{--ink:#17292c;--muted:#465a60;--line:#d8e2df;--accent:#11655c;--paper:#f6faf8;--white:#fff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
@@ -32,6 +32,14 @@ table{width:100%;border-collapse:collapse;font-size:.92rem;white-space:nowrap;fo
 .compare-table{min-width:620px}.compare-table th:first-child,.compare-table td:nth-child(3),.compare-table td:nth-child(4){white-space:normal;overflow-wrap:anywhere}
 tr:target{background:#deede6!important}
 
+
+.field-chart>.scroll{max-height:min(72vh,840px);overscroll-behavior:contain}
+.field-chart>.scroll:focus-visible{outline:2px solid #187f73;outline-offset:-3px}
+.field-chart img{min-width:740px}
+.field-chart.is-natural img{width:auto;min-width:0;max-width:none}
+.field-chart figcaption{align-items:center;border-top:0;border-bottom:1px solid var(--line)}.field-chart figcaption span{font-weight:650}
+.diagram-zoom{font:inherit;color:var(--accent);background:#edf5f2;border:1px solid #aacac1;padding:4px 9px;border-radius:5px;cursor:pointer}
+.diagram-zoom:focus-visible{outline:2px solid #187f73;outline-offset:2px}
 </style></head><body>
 <header><div class="frame"><h1>飞书作品库关系图与数据样例</h1><p>2026 年 12 月 12 日快照 · 19 张源表 · 184 条去标识化样例 · 775 个字段</p>
   <nav aria-label="业务线"><a href="#work20">2.0 <small>7 张表</small></a><a href="#xinda">信达 <small>7 张表</small></a><a href="#xinlitai">信立泰 <small>5 张表</small></a></nav></div></header>
@@ -40,60 +48,196 @@ tr:target{background:#deede6!important}
   <p>样例使用真实记录的可公开业务状态、统计值和关联数量。样例序号只是本页顺序，时间列显示到日期。同一时点按可用自动编号及原始行序排序。</p>
   <p>关系线来自飞书字段定义。合并的关系标签保留关联类型，详细字段方向和查找规则见 <a href="relationships.html">关系字段清单</a>。</p>
   <p>逐表展开完整字段清单和计算对照。派生样例对应原样例序号，飞书值与同批 SQLite 重算值并排显示。识别性文本采用配对代号，原式中的人员名称采用员工编号。</p>
-</aside>
+<p>三张 Mermaid 图内列出 19 张表的全部 775 个源字段。字段编号与飞书原列顺序一致，编号右侧显示原字段名。放大后可在图框内滚动。</p></aside>
 <section id="work20" class="base">
           <h2>2.0</h2>
-          <figure class="chart"><div class="scroll"><img src="work20.svg" alt="2.0的飞书表关系图"></div>
-            <figcaption><a href="work20.svg" target="_blank" rel="noopener">查看原尺寸</a><a href="work20.mmd">Mermaid 源文件</a></figcaption></figure>
+          <figure class="chart field-chart" id="work20-diagram"><figcaption><span>全字段 · 162 个源字段</span><button type="button" class="diagram-zoom" aria-pressed="false" aria-controls="work20-viewport" data-diagram="work20-diagram">按原尺寸查看</button><a href="work20.svg" target="_blank" rel="noopener">打开 SVG</a><a href="work20.mmd">Mermaid 源文件</a></figcaption><div class="scroll" tabindex="0" id="work20-viewport" role="region" aria-label="2.0全字段关系图，可滚动查看"><img src="work20.svg" alt="2.0的飞书关系图，包含全部 162 个源字段"></div></figure>
           <details class="source"><summary>查看 Mermaid 源码</summary><pre><code>erDiagram
-    direction TB
+    direction LR
+    %% f001 起按飞书原字段顺序排列，右侧是原字段名。
     %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
     work[&quot;作品信息库&quot;] {
         id 源记录标识 PK
-        autonumber 作品ID
-        text 作品标题
-        select 作品进度
-        text 作品抖音ID
-        datetime 发布日期
+        created_at f001 &quot;创建时间&quot;
+        number f002 &quot;播放量&quot;
+        formula f003 &quot;创作者负责人&quot;
+        formula f004 &quot;作者展示名称&quot;
+        link f005 &quot;运营&quot;
+        lookup f006 &quot;30日累积点赞数&quot;
+        link f007 &quot;项目关联&quot;
+        lookup f008 &quot;7日累积点赞数&quot;
+        link f009 &quot;父记录 3&quot;
+        datetime f010 &quot;发布日期&quot;
+        updated_at f011 &quot;最后更新时间&quot;
+        text f012 &quot;作品标题&quot;
+        text f013 &quot;备注&quot;
+        updated_by f014 &quot;修改人&quot;
+        text f015 &quot;工作台同步ID&quot;
+        created_by f016 &quot;创建人&quot;
+        formula f017 &quot;作品数量&quot;
+        lookup f018 &quot;3日累积点赞数&quot;
+        datetime f019 &quot;拍摄日期&quot;
+        link f020 &quot;父记录 2&quot;
+        select f021 &quot;剪辑工作台日期&quot;
+        link f022 &quot;父记录&quot;
+        formula f023 &quot;剪辑姓名&quot;
+        formula f024 &quot;作品状态展现&quot;
+        formula f025 &quot;监控中&quot;
+        number f026 &quot;总点赞留档&quot;
+        lookup f027 &quot;总点赞&quot;
+        link f028 &quot;剪辑&quot;
+        text f029 &quot;作品大纲&quot;
+        link f030 &quot;作者关联&quot;
+        auto_number f031 &quot;作品ID&quot;
+        select f032 &quot;精选情况&quot;
+        formula f033 &quot;作品展示名称&quot;
+        formula f034 &quot;发布距今天数&quot;
+        select f035 &quot;作品发布渠道&quot;
+        formula f036 &quot;文案姓名&quot;
+        text f037 &quot;作品抖音ID&quot;
+        formula f038 &quot;患教项目负责人&quot;
+        text f039 &quot;作品脚本&quot;
+        formula f040 &quot;项目名称&quot;
+        link f041 &quot;文案&quot;
+        formula f042 &quot;剪辑工作台状态排序&quot;
+        formula f043 &quot;运营姓名&quot;
+        formula f044 &quot;作品链接&quot;
+        select f045 &quot;作品进度&quot;
+        select f046 &quot;作品类型&quot;
     }
     creator[&quot;创作者信息库&quot;] {
         id 源记录标识 PK
-        autonumber 医生ID
-        text 医生姓名
-        text 抖音ID
-        formula 医生展示名称
+        formula f001 &quot;医生展示名称&quot;
+        link f002 &quot;作品信息库&quot;
+        link f003 &quot;运营负责人&quot;
+        formula f004 &quot;近7天发布视频数&quot;
+        link f005 &quot;创作者负责人&quot;
+        lookup f006 &quot;抖音名称&quot;
+        lookup f007 &quot;抖音粉丝数&quot;
+        lookup f008 &quot;7日新增粉丝数&quot;
+        text f009 &quot;抖音ID&quot;
+        text f010 &quot;医生姓名&quot;
+        updated_at f011 &quot;最后更新时间&quot;
+        formula f012 &quot;创作者负责人姓名&quot;
+        text f013 &quot;就职医院&quot;
+        lookup f014 &quot;抖音认证信息&quot;
+        text f015 &quot;科室&quot;
+        lookup f016 &quot;抖音获赞数&quot;
+        select f017 &quot;所属组织&quot;
+        lookup f018 &quot;日新增粉丝率&quot;
+        formula f019 &quot;剪辑负责人姓名&quot;
+        updated_by f020 &quot;修改人&quot;
+        created_at f021 &quot;创建时间&quot;
+        text f022 &quot;职称&quot;
+        auto_number f023 &quot;医生ID&quot;
+        link f024 &quot;文案负责人&quot;
+        formula f025 &quot;文案负责人姓名&quot;
+        link f026 &quot;剪辑负责人&quot;
+        select f027 &quot;合作类型&quot;
+        lookup f028 &quot;日新增粉丝数&quot;
+        number f029 &quot;月度更新目标条数&quot;
+        lookup f030 &quot;7日新增粉丝率&quot;
+        lookup f031 &quot;抖音作品数&quot;
+        created_by f032 &quot;创建人&quot;
+        formula f033 &quot;抖音主页链接&quot;
     }
     staff[&quot;工作人员管理表&quot;] {
         id 源记录标识 PK
-        autonumber 员工ID
-        select 职能范围
-        select 当前状态
+        text f001 &quot;姓名&quot;
+        select f002 &quot;可接作品级别&quot;
+        select f003 &quot;职能范围&quot;
+        select f004 &quot;当前状态&quot;
+        link f005 &quot;负责运营作品&quot;
+        link f006 &quot;父记录&quot;
+        link f007 &quot;负责剪辑创作者&quot;
+        link f008 &quot;负责沟通创作者&quot;
+        user f009 &quot;对应员工&quot;
+        auto_number f010 &quot;员工ID&quot;
+        link f011 &quot;创作者负责人&quot;
+        link f012 &quot;负责文案作品&quot;
+        link f013 &quot;负责剪辑作品&quot;
+        formula f014 &quot;总待完成作品数&quot;
+        link f015 &quot;负责文案创作者&quot;
+        datetime f016 &quot;入职日期&quot;
+        formula f017 &quot;员工展示名称&quot;
     }
     project[&quot;商业项目管理表&quot;] {
         id 源记录标识 PK
-        autonumber 项目ID
-        text 项目名称
-        text 企业客户
+        link f001 &quot;作品关联&quot;
+        text f002 &quot;项目名称&quot;
+        auto_number f003 &quot;项目ID&quot;
+        text f004 &quot;企业客户&quot;
     }
     videoDaily[&quot;抖音视频日度信息汇总&quot;] {
         id 源记录标识 PK
-        text 视频编号
-        datetime 数据日期
-        datetime 发布时间
-        number 点赞量
+        formula f001 &quot;发布天数&quot;
+        datetime f002 &quot;发布时间&quot;
+        formula f003 &quot;发布日期&quot;
+        number f004 &quot;转发量&quot;
+        number f005 &quot;点赞量&quot;
+        datetime f006 &quot;数据日期&quot;
+        text f007 &quot;视频编号&quot;
+        number f008 &quot;评论量&quot;
+        auto_number f009 &quot;记录ID&quot;
+        datetime f010 &quot;数据更新时间&quot;
+        text f011 &quot;博主名称&quot;
+        number f012 &quot;收藏量&quot;
+        number f013 &quot;播放量&quot;
     }
     creatorDaily[&quot;创作者抖音日度信息&quot;] {
         id 源记录标识 PK
-        text 博主ID
-        datetime 数据日期
-        number 粉丝数
-        number 获赞数
+        formula f001 &quot;日粉丝增长率&quot;
+        formula f002 &quot;数据前日&quot;
+        lookup f003 &quot;创作者展示名称&quot;
+        number f004 &quot;粉丝数&quot;
+        lookup f005 &quot;前日获赞数&quot;
+        formula f006 &quot;新增粉丝数&quot;
+        formula f007 &quot;7日新增粉丝数&quot;
+        lookup f008 &quot;前7日粉丝数&quot;
+        formula f009 &quot;新增作品数&quot;
+        number f010 &quot;获赞数&quot;
+        formula f011 &quot;新增获赞数&quot;
+        text f012 &quot;博主ID&quot;
+        formula f013 &quot;7日粉丝增长率&quot;
+        lookup f014 &quot;前日作品数&quot;
+        auto_number f015 &quot;记录ID&quot;
+        formula f016 &quot;数据前7日&quot;
+        lookup f017 &quot;前日粉丝数&quot;
+        datetime f018 &quot;数据日期&quot;
+        datetime f019 &quot;数据更新时间&quot;
+        number f020 &quot;作品数&quot;
+        text f021 &quot;博主名称&quot;
     }
     creatorMonitor[&quot;科普视频-创作者数据监控&quot;] {
         id 源记录标识 PK
-        text 博主编号
-        text 博主名称
-        text 认证信息
+        number f001 &quot;新增评论量&quot;
+        number f002 &quot;关注数&quot;
+        number f003 &quot;弹幕量&quot;
+        text f004 &quot;链接&quot;
+        number f005 &quot;获赞总数&quot;
+        number f006 &quot;新增获赞数&quot;
+        text f007 &quot;ip属地&quot;
+        datetime f008 &quot;数据更新时间&quot;
+        text f009 &quot;博主主页&quot;
+        number f010 &quot;评论量&quot;
+        text f011 &quot;详情&quot;
+        number f012 &quot;转发量&quot;
+        number f013 &quot;粉丝数&quot;
+        number f014 &quot;新增粉丝数&quot;
+        text f015 &quot;博主编号&quot;
+        text f016 &quot;封面图链接&quot;
+        text f017 &quot;视频时长&quot;
+        number f018 &quot;收藏量&quot;
+        number f019 &quot;新增作品数&quot;
+        text f020 &quot;视频编号&quot;
+        number f021 &quot;新增点赞量&quot;
+        text f022 &quot;签名&quot;
+        text f023 &quot;认证信息&quot;
+        number f024 &quot;作品数&quot;
+        number f025 &quot;点赞量&quot;
+        text f026 &quot;博主名称&quot;
+        text f027 &quot;抖音号&quot;
+        datetime f028 &quot;发布时间&quot;
     }
 
     work |o..o| creator : &quot;作者关联&quot;
@@ -188,54 +332,353 @@ tr:target{background:#deede6!important}
           <th scope="col">关联／取值目标</th><th scope="col">公式原式或引用规则</th></tr></thead><tbody><tr id="work20-table-7-field-1" data-definition="number"><td>1</td><th scope="row">新增评论量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-2" data-definition="number"><td>2</td><th scope="row">关注数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-3" data-definition="number"><td>3</td><th scope="row">弹幕量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-4" data-definition="text"><td>4</td><th scope="row">链接</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-5" data-definition="number"><td>5</td><th scope="row">获赞总数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-6" data-definition="number"><td>6</td><th scope="row">新增获赞数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-7" data-definition="text"><td>7</td><th scope="row">ip属地</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-8" data-definition="datetime"><td>8</td><th scope="row">数据更新时间</th><td>日期与时间</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-9" data-definition="text"><td>9</td><th scope="row">博主主页</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-10" data-definition="number"><td>10</td><th scope="row">评论量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-11" data-definition="text"><td>11</td><th scope="row">详情</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-12" data-definition="number"><td>12</td><th scope="row">转发量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-13" data-definition="number"><td>13</td><th scope="row">粉丝数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-14" data-definition="number"><td>14</td><th scope="row">新增粉丝数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-15" data-definition="text"><td>15</td><th scope="row">博主编号</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-16" data-definition="text"><td>16</td><th scope="row">封面图链接</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-17" data-definition="text"><td>17</td><th scope="row">视频时长</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-18" data-definition="number"><td>18</td><th scope="row">收藏量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-19" data-definition="number"><td>19</td><th scope="row">新增作品数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-20" data-definition="text"><td>20</td><th scope="row">视频编号</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-21" data-definition="number"><td>21</td><th scope="row">新增点赞量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-22" data-definition="text"><td>22</td><th scope="row">签名</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-23" data-definition="text"><td>23</td><th scope="row">认证信息</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-24" data-definition="number"><td>24</td><th scope="row">作品数</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-25" data-definition="number"><td>25</td><th scope="row">点赞量</th><td>数字</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-26" data-definition="text"><td>26</td><th scope="row">博主名称</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-27" data-definition="text"><td>27</td><th scope="row">抖音号</th><td>文本</td><td>—</td><td>—</td></tr><tr id="work20-table-7-field-28" data-definition="datetime"><td>28</td><th scope="row">发布时间</th><td>日期与时间</td><td>—</td><td>—</td></tr></tbody></table></div></details></div>
         </section><section id="xinda" class="base">
           <h2>信达</h2>
-          <figure class="chart"><div class="scroll"><img src="xinda.svg" alt="信达的飞书表关系图"></div>
-            <figcaption><a href="xinda.svg" target="_blank" rel="noopener">查看原尺寸</a><a href="xinda.mmd">Mermaid 源文件</a></figcaption></figure>
+          <figure class="chart field-chart" id="xinda-diagram"><figcaption><span>全字段 · 322 个源字段</span><button type="button" class="diagram-zoom" aria-pressed="false" aria-controls="xinda-viewport" data-diagram="xinda-diagram">按原尺寸查看</button><a href="xinda.svg" target="_blank" rel="noopener">打开 SVG</a><a href="xinda.mmd">Mermaid 源文件</a></figcaption><div class="scroll" tabindex="0" id="xinda-viewport" role="region" aria-label="信达全字段关系图，可滚动查看"><img src="xinda.svg" alt="信达的飞书关系图，包含全部 322 个源字段"></div></figure>
           <details class="source"><summary>查看 Mermaid 源码</summary><pre><code>erDiagram
-    direction TB
+    direction LR
+    %% f001 起按飞书原字段顺序排列，右侧是原字段名。
     %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
     video[&quot;医生视频表&quot;] {
         id 源记录标识 PK
-        text 视频标题
-        select 作品状态
-        select 作品类型
-        datetime 实际发布时间
+        link f001 &quot;关联报名医生&quot;
+        formula f002 &quot;图表-医生视频标识&quot;
+        text f003 &quot;抖音视频链接&quot;
+        formula f004 &quot;本周达标账号&quot;
+        formula f005 &quot;未来7天待发布患教计数&quot;
+        formula f006 &quot;图表-医生姓名+账号名称&quot;
+        datetime f007 &quot;预计发布时间&quot;
+        link f008 &quot;父记录&quot;
+        datetime f009 &quot;文案完成日期&quot;
+        number f010 &quot;转发&quot;
+        number f011 &quot;本周精选率&quot;
+        select f012 &quot;作品状态&quot;
+        datetime f013 &quot;录制完成日期&quot;
+        datetime f014 &quot;实际发布时间&quot;
+        select f015 &quot;作品类型&quot;
+        formula f016 &quot;医生账号名称&quot;
+        number f017 &quot;播放量&quot;
+        text f018 &quot;抖音视频ID&quot;
+        formula f019 &quot;本月已发布扶持链接计数&quot;
+        formula f020 &quot;近30日已发布视频计数&quot;
+        formula f021 &quot;图表-报名医生姓名&quot;
+        text f022 &quot;备注&quot;
+        lookup f023 &quot;建群日期&quot;
+        datetime f024 &quot;数据更新时间&quot;
+        link f025 &quot;首月医生进度概览（仅进入扶持医生）&quot;
+        formula f026 &quot;未来7天待发布科普计数&quot;
+        link f027 &quot;第二期报名-关联医生视频&quot;
+        number f028 &quot;评论&quot;
+        link f029 &quot;运营负责人&quot;
+        select f030 &quot;精选情况&quot;
+        number f031 &quot;3D总点赞&quot;
+        link f032 &quot;剪辑负责人&quot;
+        text f033 &quot;视频标题&quot;
+        link f034 &quot;文案负责人&quot;
+        datetime f035 &quot;剪辑完成日期&quot;
+        formula f036 &quot;精选计数&quot;
+        text f037 &quot;作品脚本&quot;
+        select f038 &quot;作品类型核验状态&quot;
+        number f039 &quot;收藏&quot;
+        link f040 &quot;父记录 2&quot;
+        select f041 &quot;发布渠道&quot;
+        number f042 &quot;7D总点赞&quot;
+        formula f043 &quot;发布距今天数&quot;
+        number f044 &quot;点赞&quot;
+        formula f045 &quot;档期筛选医生姓名&quot;
+        datetime f046 &quot;计划日期&quot;
     }
     published[&quot;已发布视频统计&quot;] {
         id 源记录标识 PK
-        text 视频标题
-        select 数据核验状态
-        number 播放量
-        datetime 实际发布时间
+        datetime f001 &quot;录制完成日期&quot;
+        text f002 &quot;视频号数据更新时间&quot;
+        select f003 &quot;发布渠道&quot;
+        text f004 &quot;视频号链接&quot;
+        link f005 &quot;首月医生进度概览（仅进入扶持医生）&quot;
+        formula f006 &quot;图表-医生姓名+账号名称&quot;
+        text f007 &quot;抖音视频ID&quot;
+        text f008 &quot;文本 19&quot;
+        text f009 &quot;原表记录ID&quot;
+        text f010 &quot;核验唯一键&quot;
+        formula f011 &quot;精选计数&quot;
+        text f012 &quot;来源文档&quot;
+        text f013 &quot;视频号点赞&quot;
+        datetime f014 &quot;文案完成日期&quot;
+        text f015 &quot;视频号收藏&quot;
+        select f016 &quot;精选情况&quot;
+        number f017 &quot;视频号播放量&quot;
+        text f018 &quot;作品类型判定依据&quot;
+        text f019 &quot;视频口播转写&quot;
+        text f020 &quot;视频号转发&quot;
+        formula f021 &quot;未来7天待发布患教计数&quot;
+        text f022 &quot;抖音视频链接&quot;
+        text f023 &quot;内容分类&quot;
+        number f024 &quot;7D总点赞&quot;
+        lookup f025 &quot;建群日期&quot;
+        text f026 &quot;核验说明&quot;
+        text f027 &quot;文档负责人&quot;
+        text f028 &quot;来源短链接&quot;
+        formula f029 &quot;医生账号名称&quot;
+        formula f030 &quot;近30日已发布视频计数&quot;
+        select f031 &quot;数据核验状态&quot;
+        select f032 &quot;作品状态&quot;
+        number f033 &quot;本周精选率&quot;
+        formula f034 &quot;本月已发布扶持链接计数&quot;
+        link f035 &quot;父记录&quot;
+        formula f036 &quot;医生名字&quot;
+        number f037 &quot;播放量&quot;
+        select f038 &quot;作品类型核验状态&quot;
+        link f039 &quot;关联报名医生&quot;
+        text f040 &quot;作品脚本&quot;
+        select f041 &quot;作品类型&quot;
+        text f042 &quot;应带话题词&quot;
+        formula f043 &quot;未来7天待发布科普计数&quot;
+        text f044 &quot;视频标题&quot;
+        text f045 &quot;视频号作品发布时间&quot;
+        number f046 &quot;评论&quot;
+        link f047 &quot;运营负责人&quot;
+        formula f048 &quot;发布距今天数&quot;
+        link f049 &quot;文案负责人&quot;
+        link f050 &quot;关联医生（第二期）&quot;
+        datetime f051 &quot;预计发布时间&quot;
+        datetime f052 &quot;实际发布时间&quot;
+        number f053 &quot;转发&quot;
+        formula f054 &quot;图表-报名医生姓名&quot;
+        formula f055 &quot;本周达标账号&quot;
+        link f056 &quot;父记录 3&quot;
+        number f057 &quot;视频时长（秒）&quot;
+        text f058 &quot;视频号评论&quot;
+        text f059 &quot;抖音发布文案&quot;
+        datetime f060 &quot;数据更新时间&quot;
+        number f061 &quot;3D总点赞&quot;
+        link f062 &quot;父记录 2&quot;
+        select f063 &quot;期数&quot;
+        datetime f064 &quot;核验时间&quot;
+        datetime f065 &quot;计划日期&quot;
+        number f066 &quot;收藏&quot;
+        text f067 &quot;缺失话题词&quot;
+        formula f068 &quot;图表-医生视频标识&quot;
+        datetime f069 &quot;剪辑完成日期&quot;
+        text f070 &quot;备注&quot;
+        link f071 &quot;剪辑负责人&quot;
+        number f072 &quot;点赞&quot;
+        select f073 &quot;话题核验结果&quot;
+        text f074 &quot;实际话题词&quot;
+        text f075 &quot;分类依据&quot;
     }
     enrollment[&quot;项目报名信息&quot;] {
         id 源记录标识 PK
-        text 您的姓名
-        select 是否进入扶持
-        datetime 进入扶持日期
+        formula f001 &quot;抖音主页&quot;
+        number f002 &quot;抖音账号获赞总量&quot;
+        formula f003 &quot;精选情况&quot;
+        datetime f004 &quot;最近粉丝更新时间&quot;
+        select f005 &quot;您的执业医院属于&quot;
+        select f006 &quot;隐私信息收集声明&quot;
+        link f007 &quot;文案负责人&quot;
+        select f008 &quot;您每周可以用于医学科普创作的时间&quot;
+        select f009 &quot;您的执业医院是否支持您进行网上医学科普？（涉及到未来认证账号）&quot;
+        link f010 &quot;重建核验-关联报名医生&quot;
+        select f011 &quot;是否开通抖加&quot;
+        text f012 &quot;您的姓名&quot;
+        text f013 &quot;没有进入扶持原因&quot;
+        number f014 &quot;抖音粉丝周增长&quot;
+        select f015 &quot;请选择您的科室/专业方向&quot;
+        formula f016 &quot;精选视频数&quot;
+        select f017 &quot;是否进入扶持&quot;
+        select f018 &quot;是否获得精选高级权益&quot;
+        select f019 &quot;是否可做玛仕度肽&quot;
+        link f020 &quot;剪辑负责人&quot;
+        select f021 &quot;是否回复企微消息&quot;
+        formula f022 &quot;抖音粉丝总增长&quot;
+        formula f023 &quot;患教-抖音 发布数&quot;
+        link f024 &quot;运营负责人&quot;
+        select f025 &quot;您的抖音账号的情况如何？&quot;
+        select f026 &quot;是否取消扶持&quot;
+        formula f027 &quot;本周已发布视频数&quot;
+        select f028 &quot;是否加企微&quot;
+        formula f029 &quot;视频累计播放量&quot;
+        select f030 &quot;是否签约抖音独家&quot;
+        select f031 &quot;您的职称&quot;
+        text f032 &quot;未建群原因&quot;
+        text f033 &quot;取消扶持原因&quot;
+        number f034 &quot;抖音初始粉丝量&quot;
+        number f035 &quot;当前粉丝数&quot;
+        text f036 &quot;医生问题反馈&quot;
+        formula f037 &quot;抖音昵称&quot;
+        select f038 &quot;代表是否进群&quot;
+        link f039 &quot;医生视频表&quot;
+        select f040 &quot;1V1群是否开通&quot;
+        number f041 &quot;抖音粉丝日增长&quot;
+        select f042 &quot;您当前的全网粉丝量为哪个区间？&quot;
+        link f043 &quot;关联医生抖音主页&quot;
+        select f044 &quot;是否建群&quot;
+        formula f045 &quot;已发布视频数&quot;
+        select f046 &quot;配合度（文案负责人填）&quot;
+        text f047 &quot;是否登录后台（未登录备注原因）&quot;
+        select f048 &quot;课程权限&quot;
+        text f049 &quot;您的手机联系方式（重要，上课的唯一凭证）&quot;
+        text f050 &quot;您的医院名称&quot;
+        datetime f051 &quot;进入扶持日期&quot;
+        select f052 &quot;是否交作业&quot;
+        text f053 &quot;备注&quot;
     }
     enrollmentTwo[&quot;第二期项目报名信息&quot;] {
         id 源记录标识 PK
-        text 您的姓名
-        text 抖音号ID
-        select 是否建群
+        text f001 &quot;是否三级医院及以上&quot;
+        select f002 &quot;您的执业医院是否支持您进行网上医学科普？（涉及到未来认证账号）&quot;
+        text f003 &quot;您的手机联系方式（重要，上课的唯一凭证）&quot;
+        number f004 &quot;当前粉丝数&quot;
+        number f005 &quot;抖音初始粉丝量&quot;
+        text f006 &quot;抖音是否认证&quot;
+        select f007 &quot;是否进入扶持&quot;
+        select f008 &quot;是否签约抖音独家&quot;
+        link f009 &quot;文案负责人&quot;
+        select f010 &quot;请选择您的科室/专业方向&quot;
+        formula f011 &quot;精选情况&quot;
+        formula f012 &quot;已发布视频数&quot;
+        select f013 &quot;是否回复企微消息&quot;
+        text f014 &quot;没有进入扶持原因&quot;
+        formula f015 &quot;患教-抖音 发布数&quot;
+        text f016 &quot;备注&quot;
+        link f017 &quot;剪辑负责人&quot;
+        text f018 &quot;您的医院名称&quot;
+        number f019 &quot;抖音粉丝日增长&quot;
+        select f020 &quot;是否交作业&quot;
+        formula f021 &quot;抖音粉丝总增长&quot;
+        select f022 &quot;隐私信息收集声明&quot;
+        text f023 &quot;序号&quot;
+        text f024 &quot;是否登录后台（未登录备注原因）&quot;
+        text f025 &quot;是否公立医院&quot;
+        link f026 &quot;关联医生抖音主页&quot;
+        formula f027 &quot;本周已发布视频数&quot;
+        select f028 &quot;您当前的全网粉丝量为哪个区间？&quot;
+        select f029 &quot;您的抖音账号的情况如何？&quot;
+        link f030 &quot;关联医生视频（排期）&quot;
+        text f031 &quot;市&quot;
+        select f032 &quot;是否加企微&quot;
+        text f033 &quot;地区&quot;
+        formula f034 &quot;精选视频数&quot;
+        number f035 &quot;抖音账号获赞总量&quot;
+        select f036 &quot;1V1群是否开通&quot;
+        text f037 &quot;地区经理&quot;
+        select f038 &quot;课程权限&quot;
+        select f039 &quot;是否可做玛仕度肽&quot;
+        number f040 &quot;抖音粉丝周增长&quot;
+        select f041 &quot;是否获得精选高级权益&quot;
+        formula f042 &quot;视频累计播放量&quot;
+        link f043 &quot;运营负责人&quot;
+        text f044 &quot;未建群原因&quot;
+        text f045 &quot;区域&quot;
+        text f046 &quot;大区&quot;
+        select f047 &quot;您的执业医院属于&quot;
+        formula f048 &quot;抖音昵称&quot;
+        text f049 &quot;抖音号ID&quot;
+        select f050 &quot;代表是否进群&quot;
+        select f051 &quot;您每周可以用于医学科普创作的时间&quot;
+        select f052 &quot;配合度（文案负责人填）&quot;
+        text f053 &quot;您的姓名&quot;
+        datetime f054 &quot;最近粉丝更新时间&quot;
+        text f055 &quot;医生问题反馈&quot;
+        datetime f056 &quot;进入扶持日期&quot;
+        link f057 &quot;关联医生视频&quot;
+        text f058 &quot;省&quot;
+        text f059 &quot;初筛反馈&quot;
+        select f060 &quot;您的职称&quot;
+        formula f061 &quot;抖音主页&quot;
+        select f062 &quot;是否开通抖加&quot;
+        select f063 &quot;是否建群&quot;
     }
     firstMonth[&quot;首月医生进度概览（仅建群医生）&quot;] {
         id 源记录标识 PK
-        text 您的姓名
-        datetime 进入扶持日期
-        select 是否继续扶持
+        formula f001 &quot;抖音主页&quot;
+        link f002 &quot;关联医生视频&quot;
+        formula f003 &quot;精选情况&quot;
+        text f004 &quot;您的手机联系方式（重要，上课的唯一凭证）&quot;
+        formula f005 &quot;本周已发布视频数&quot;
+        select f006 &quot;您的执业医院是否支持您进行网上医学科普？（涉及到未来认证账号）&quot;
+        number f007 &quot;抖音粉丝日增长&quot;
+        datetime f008 &quot;进入扶持日期&quot;
+        formula f009 &quot;患教-抖音 发布数&quot;
+        select f010 &quot;1V1群是否开通&quot;
+        select f011 &quot;是否开通抖加&quot;
+        select f012 &quot;代表是否进群&quot;
+        select f013 &quot;是否建群&quot;
+        text f014 &quot;备注&quot;
+        number f015 &quot;抖音初始粉丝量&quot;
+        text f016 &quot;精选浓度（发布满足48小时的近十条视频）&quot;
+        select f017 &quot;是否获得精选高级权益&quot;
+        link f018 &quot;运营负责人&quot;
+        select f019 &quot;您每周可以用于医学科普创作的时间&quot;
+        select f020 &quot;医生配合程度&quot;
+        select f021 &quot;是否签约抖音独家&quot;
+        text f022 &quot;未建群原因&quot;
+        number f023 &quot;抖音粉丝周增长&quot;
+        select f024 &quot;运营优先级&quot;
+        select f025 &quot;是否回复企微消息&quot;
+        formula f026 &quot;抖音粉丝总增长&quot;
+        select f027 &quot;课程权限&quot;
+        select f028 &quot;请选择您的科室/专业方向&quot;
+        datetime f029 &quot;最近粉丝更新时间&quot;
+        select f030 &quot;是否继续扶持&quot;
+        select f031 &quot;是否加企微&quot;
+        text f032 &quot;没有进入扶持原因&quot;
+        link f033 &quot;重建核验-首月医生进度概览（仅进入扶持医生）&quot;
+        text f034 &quot;您的医院名称&quot;
+        link f035 &quot;剪辑负责人&quot;
+        text f036 &quot;是否登录后台（未登录备注原因）&quot;
+        number f037 &quot;抖音账号获赞总量&quot;
+        formula f038 &quot;已发布视频数&quot;
+        select f039 &quot;是否交作业&quot;
+        select f040 &quot;是否可做玛仕度肽&quot;
+        select f041 &quot;您当前的全网粉丝量为哪个区间？&quot;
+        number f042 &quot;当前粉丝数&quot;
+        formula f043 &quot;抖音昵称&quot;
+        link f044 &quot;文案负责人&quot;
+        select f045 &quot;您的职称&quot;
+        select f046 &quot;患教认可程度&quot;
+        link f047 &quot;关联医生抖音主页&quot;
+        select f048 &quot;您的执业医院属于&quot;
+        select f049 &quot;配合度（文案负责人填）&quot;
+        select f050 &quot;您的抖音账号的情况如何？&quot;
+        select f051 &quot;隐私信息收集声明&quot;
+        text f052 &quot;您的姓名&quot;
+        formula f053 &quot;精选视频数&quot;
+        select f054 &quot;是否进入扶持&quot;
+        select f055 &quot;联盟认可程度&quot;
     }
     profile[&quot;医生抖音主页地址&quot;] {
         id 源记录标识 PK
-        text 抖音ID
-        text 抖音昵称
-        text 主页链接
+        text f001 &quot;抖音昵称&quot;
+        auto_number f002 &quot;记录ID&quot;
+        text f003 &quot;抖音ID&quot;
+        text f004 &quot;主页链接&quot;
+        link f005 &quot;项目报名信息&quot;
+        text f006 &quot;备注&quot;
+        text f007 &quot;医生信息&quot;
+        link f008 &quot;首月医生进度概览（仅进入扶持医生）&quot;
+        text f009 &quot;来源报名记录ID&quot;
+        text f010 &quot;本人手机号&quot;
+        link f011 &quot;第二期项目报名信息&quot;
     }
     staff[&quot;工作人员管理表&quot;] {
         id 源记录标识 PK
-        autonumber 员工ID
-        select 职能范围
-        select 可接作品级别
+        text f001 &quot;姓名&quot;
+        link f002 &quot;负责剪辑视频&quot;
+        link f003 &quot;负责剪辑报名医生&quot;
+        link f004 &quot;第二期报名-文案负责人&quot;
+        link f005 &quot;第二期报名-剪辑负责人&quot;
+        link f006 &quot;首月医生进度概览（仅进入扶持医生） 2&quot;
+        link f007 &quot;重建核验-运营负责人&quot;
+        link f008 &quot;首月医生进度概览（仅进入扶持医生） 3&quot;
+        auto_number f009 &quot;员工ID&quot;
+        link f010 &quot;首月医生进度概览（仅进入扶持医生）&quot;
+        link f011 &quot;负责文案报名医生&quot;
+        link f012 &quot;负责运营报名医生&quot;
+        link f013 &quot;负责运营视频&quot;
+        user f014 &quot;对应员工&quot;
+        link f015 &quot;第二期报名-运营负责人&quot;
+        select f016 &quot;可接作品级别&quot;
+        formula f017 &quot;员工展示名称&quot;
+        select f018 &quot;职能范围&quot;
+        link f019 &quot;负责文案视频&quot;
     }
 
     video }o..o{ enrollment : &quot;关联报名医生&quot;
@@ -339,41 +782,316 @@ tr:target{background:#deede6!important}
            <th scope="col">SQLite 重算</th><th scope="col">核对</th></tr></thead><tbody><tr id="xinda-table-7-field-1-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>01</td><td>链接样例01</td><td>链接样例01</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>02</td><td>链接样例02</td><td>链接样例02</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>03</td><td>链接样例03</td><td>链接样例03</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>04</td><td>链接样例04</td><td>链接样例04</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>05</td><td>链接样例05</td><td>链接样例05</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>06</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>07</td><td>链接样例06</td><td>链接样例06</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>08</td><td>链接样例07</td><td>链接样例07</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>09</td><td>链接样例08</td><td>链接样例08</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-1">抖音主页</a></th><td>10</td><td>链接样例09</td><td>链接样例09</td><td>一致</td></tr><tr id="xinda-table-7-field-3-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>01</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>02</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>03</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>04</td><td>是</td><td>是</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>05</td><td>是</td><td>是</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>06</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>07</td><td>是</td><td>是</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>08</td><td>是</td><td>是</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>09</td><td>是</td><td>是</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-3">精选情况</a></th><td>10</td><td>是</td><td>是</td><td>一致</td></tr><tr id="xinda-table-7-field-5-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>01</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>02</td><td>2</td><td>2</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>03</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>04</td><td>2</td><td>2</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>05</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>06</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>07</td><td>3</td><td>3</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>08</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>09</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-5">本周已发布视频数</a></th><td>10</td><td>4</td><td>4</td><td>数字显示等价</td></tr><tr id="xinda-table-7-field-9-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>01</td><td>3</td><td>3</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>02</td><td>4</td><td>4</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>03</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>04</td><td>6</td><td>6</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>05</td><td>1</td><td>1</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>06</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>07</td><td>5</td><td>5</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>08</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>09</td><td>3</td><td>3</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-9">患教-抖音 发布数</a></th><td>10</td><td>12</td><td>12</td><td>数字显示等价</td></tr><tr id="xinda-table-7-field-26-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>01</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>02</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>03</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>04</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>05</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>06</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>07</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>08</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>09</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-26">抖音粉丝总增长</a></th><td>10</td><td>—</td><td>—</td><td>一致</td></tr><tr id="xinda-table-7-field-38-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>01</td><td>23</td><td>23</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>02</td><td>30</td><td>30</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>03</td><td>4</td><td>4</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>04</td><td>45</td><td>45</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>05</td><td>33</td><td>33</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>06</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>07</td><td>48</td><td>48</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>08</td><td>32</td><td>32</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>09</td><td>26</td><td>26</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-38">已发布视频数</a></th><td>10</td><td>82</td><td>82</td><td>数字显示等价</td></tr><tr id="xinda-table-7-field-43-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>01</td><td>文本样例01</td><td>文本样例01</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>02</td><td>文本样例02</td><td>文本样例02</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>03</td><td>文本样例03</td><td>文本样例03</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>04</td><td>文本样例04</td><td>文本样例04</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>05</td><td>文本样例05</td><td>文本样例05</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>06</td><td>—</td><td>—</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>07</td><td>文本样例06</td><td>文本样例06</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>08</td><td>文本样例07</td><td>文本样例07</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>09</td><td>文本样例08</td><td>文本样例08</td><td>一致</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-43">抖音昵称</a></th><td>10</td><td>文本样例09</td><td>文本样例09</td><td>一致</td></tr><tr id="xinda-table-7-field-53-result" data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>01</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>02</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>03</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>04</td><td>23</td><td>23</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>05</td><td>5</td><td>5</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>06</td><td>0</td><td>0</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>07</td><td>12</td><td>12</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>08</td><td>2</td><td>2</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>09</td><td>6</td><td>6</td><td>数字显示等价</td></tr><tr data-comparison="formula"><th scope="row"><a href="#xinda-table-7-field-53">精选视频数</a></th><td>10</td><td>28</td><td>28</td><td>数字显示等价</td></tr></tbody></table></div></details></div>
         </section><section id="xinlitai" class="base">
           <h2>信立泰</h2>
-          <figure class="chart"><div class="scroll"><img src="xinlitai.svg" alt="信立泰的飞书表关系图"></div>
-            <figcaption><a href="xinlitai.svg" target="_blank" rel="noopener">查看原尺寸</a><a href="xinlitai.mmd">Mermaid 源文件</a></figcaption></figure>
+          <figure class="chart field-chart" id="xinlitai-diagram"><figcaption><span>全字段 · 291 个源字段</span><button type="button" class="diagram-zoom" aria-pressed="false" aria-controls="xinlitai-viewport" data-diagram="xinlitai-diagram">按原尺寸查看</button><a href="xinlitai.svg" target="_blank" rel="noopener">打开 SVG</a><a href="xinlitai.mmd">Mermaid 源文件</a></figcaption><div class="scroll" tabindex="0" id="xinlitai-viewport" role="region" aria-label="信立泰全字段关系图，可滚动查看"><img src="xinlitai.svg" alt="信立泰的飞书关系图，包含全部 291 个源字段"></div></figure>
           <details class="source"><summary>查看 Mermaid 源码</summary><pre><code>erDiagram
-    direction TB
+    direction LR
+    %% f001 起按飞书原字段顺序排列，右侧是原字段名。
     %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
     video[&quot;医生视频表&quot;] {
         id 源记录标识 PK
-        text 视频标题
-        select 作品进度
-        select 作品类型
-        datetime 实际发布时间
+        lookup f001 &quot;医生报名来源&quot;
+        number f002 &quot;视频号转发&quot;
+        formula f003 &quot;自动作品ID候选&quot;
+        text f004 &quot;作品状态展现&quot;
+        formula f005 &quot;医生账号名称&quot;
+        number f006 &quot;3日累积点赞数&quot;
+        text f007 &quot;视频口播转写&quot;
+        link f008 &quot;运营负责人&quot;
+        link f009 &quot;运营&quot;
+        text f010 &quot;旧项目名称（空）&quot;
+        datetime f011 &quot;计划日期&quot;
+        select f012 &quot;发布渠道&quot;
+        text f013 &quot;来源短链接&quot;
+        datetime f014 &quot;发布日期&quot;
+        select f015 &quot;作品类型核验状态&quot;
+        number f016 &quot;视频号评论&quot;
+        link f017 &quot;关联报名医生&quot;
+        number f018 &quot;视频号播放量&quot;
+        text f019 &quot;作品标题&quot;
+        number f020 &quot;视频时长（秒）&quot;
+        link f021 &quot;关联医生视频表&quot;
+        text f022 &quot;文档负责人&quot;
+        text f023 &quot;创作者负责人&quot;
+        link f024 &quot;文案&quot;
+        link f025 &quot;关联WYF执行监控&quot;
+        select f026 &quot;作品状态&quot;
+        formula f027 &quot;图表-医生视频标识&quot;
+        text f028 &quot;旧项目关联（空）&quot;
+        text f029 &quot;父记录 3&quot;
+        formula f030 &quot;图表-医生姓名+账号名称&quot;
+        datetime f031 &quot;档期日期&quot;
+        text f032 &quot;核验唯一键&quot;
+        text f033 &quot;内容分类&quot;
+        formula f034 &quot;作品ID&quot;
+        text f035 &quot;最后更新时间&quot;
+        text f036 &quot;核验说明&quot;
+        formula f037 &quot;医生抖音主页&quot;
+        formula f038 &quot;未来7天待发布科普计数&quot;
+        number f039 &quot;本周精选率&quot;
+        text f040 &quot;作品ID原值备份&quot;
+        text f041 &quot;修改人&quot;
+        select f042 &quot;作品发布渠道&quot;
+        select f043 &quot;数据核验状态&quot;
+        formula f044 &quot;未来7天待发布患教计数&quot;
+        text f045 &quot;视频标题&quot;
+        text f046 &quot;监控中&quot;
+        created_by f047 &quot;创建人&quot;
+        number f048 &quot;收藏&quot;
+        created_at f049 &quot;创建时间&quot;
+        text f050 &quot;作品抖音ID&quot;
+        auto_number f051 &quot;内部流水号&quot;
+        text f052 &quot;分类依据&quot;
+        text f053 &quot;剪辑工作台日期&quot;
+        number f054 &quot;总点赞&quot;
+        text f055 &quot;应带话题词&quot;
+        datetime f056 &quot;实际发布时间&quot;
+        number f057 &quot;7日累积点赞数&quot;
+        text f058 &quot;工作台同步ID&quot;
+        text f059 &quot;原表记录ID&quot;
+        number f060 &quot;转发&quot;
+        link f061 &quot;父记录 2&quot;
+        formula f062 &quot;近30日已发布视频计数&quot;
+        select f063 &quot;话题核验结果&quot;
+        number f064 &quot;点赞&quot;
+        text f065 &quot;备注&quot;
+        text f066 &quot;期间&quot;
+        text f067 &quot;抖音视频ID&quot;
+        formula f068 &quot;图表-报名医生姓名&quot;
+        formula f069 &quot;作者展示名称&quot;
+        text f070 &quot;作品数量&quot;
+        select f071 &quot;作品类型&quot;
+        formula f072 &quot;本月已发布扶持链接计数&quot;
+        number f073 &quot;7D总点赞&quot;
+        number f074 &quot;视频号点赞&quot;
+        text f075 &quot;来源文档&quot;
+        text f076 &quot;作品类型判定依据&quot;
+        text f077 &quot;实际话题词&quot;
+        text f078 &quot;视频号作品链接&quot;
+        select f079 &quot;历史进度（20261106前）&quot;
+        link f080 &quot;项目关联&quot;
+        datetime f081 &quot;预计发布时间&quot;
+        datetime f082 &quot;数据更新时间&quot;
+        number f083 &quot;评论&quot;
+        text f084 &quot;拍摄日期&quot;
+        text f085 &quot;抖音视频链接&quot;
+        number f086 &quot;播放量&quot;
+        text f087 &quot;缺失话题词&quot;
+        formula f088 &quot;发布距今天数&quot;
+        text f089 &quot;作品脚本&quot;
+        select f090 &quot;作品进度&quot;
+        link f091 &quot;作者关联&quot;
+        text f092 &quot;抖音发布文案&quot;
+        formula f093 &quot;项目名称&quot;
+        text f094 &quot;作品大纲&quot;
+        number f095 &quot;3D总点赞&quot;
+        datetime f096 &quot;核验时间&quot;
+        formula f097 &quot;所属周&quot;
+        text f098 &quot;作品展示名称&quot;
+        select f099 &quot;精选情况&quot;
+        select f100 &quot;患教产品分类&quot;
+        link f101 &quot;剪辑&quot;
+        datetime f102 &quot;视频号实际发布时间&quot;
+        text f103 &quot;剪辑工作台状态排序&quot;
+        text f104 &quot;作品链接&quot;
+        text f105 &quot;30日累积点赞数&quot;
+        link f106 &quot;父记录&quot;
     }
     doctor[&quot;医生信息总表&quot;] {
         id 源记录标识 PK
-        text 您的姓名
-        text 抖音ID
-        number 已发布条数
+        text f001 &quot;您的医院名称&quot;
+        select f002 &quot;您每周可以用于医学科普创作的时间&quot;
+        text f003 &quot;医生进展&amp;卡点（每周五上午更新）&quot;
+        text f004 &quot;认证进度-wyf&quot;
+        select f005 &quot;患教认可程度&quot;
+        link f006 &quot;父记录&quot;
+        datetime f007 &quot;进入扶持（拉群）日期&quot;
+        number f008 &quot;抖音粉丝日增长&quot;
+        text f009 &quot;记录人&quot;
+        number f010 &quot;精选数&quot;
+        text f011 &quot;医生既定拍摄时间&quot;
+        select f012 &quot;医生报名来源&quot;
+        select f013 &quot;运营优先级&quot;
+        text f014 &quot;当前医生进度-0825&quot;
+        select f015 &quot;冲刺两周更新预计（医生回复）&quot;
+        text f016 &quot;7.24跟进（鹤）——wyf已答复&quot;
+        text f017 &quot;认证进度&quot;
+        select f018 &quot;您的抖音账号的情况如何？&quot;
+        text f019 &quot;是否可签约&quot;
+        select f020 &quot;医生级别&quot;
+        text f021 &quot;代表电话&quot;
+        text f022 &quot;7.27跟进（鹤）&quot;
+        text f023 &quot;周-发布商单数量&quot;
+        select f024 &quot;请选择您的科室/专业方向&quot;
+        text f025 &quot;8.3跟进（鹤）&quot;
+        number f026 &quot;总曝光量&quot;
+        text f027 &quot;您的姓名&quot;
+        text f028 &quot;7.29跟进（鹤）&quot;
+        number f029 &quot;精选数量&quot;
+        number f030 &quot;破千赞内容数量&quot;
+        link f031 &quot;文案负责人&quot;
+        link f032 &quot;运营负责人&quot;
+        number f033 &quot;抖音账号获赞总量&quot;
+        select f034 &quot;是否开通抖加&quot;
+        text f035 &quot;医生问题反馈&quot;
+        text f036 &quot;抖音ID&quot;
+        link f037 &quot;关联医生视频&quot;
+        formula f038 &quot;患教-抖音 发布数&quot;
+        text f039 &quot;是否登录后台（未登录备注原因）&quot;
+        select f040 &quot;是否获得精选高级权益&quot;
+        text f041 &quot;周平均播放量&quot;
+        formula f042 &quot;已发布视频数&quot;
+        text f043 &quot;7.21跟进（鹤）&quot;
+        select f044 &quot;您的执业医院是否支持您进行网上医学科普？（涉及到未来认证账号）&quot;
+        text f045 &quot;抖音主页&quot;
+        formula f046 &quot;精选率&quot;
+        select f047 &quot;1V1群是否开通&quot;
+        number f048 &quot;已发布条数&quot;
+        select f049 &quot;是否添加企微&quot;
+        number f050 &quot;粉丝数&quot;
+        select f051 &quot;医生是否认同商单&quot;
+        text f052 &quot;8.24-8.28进度&quot;
+        text f053 &quot;脚本推进进度&quot;
+        text f054 &quot;对应代表&quot;
+        text f055 &quot;周增粉&quot;
+        select f056 &quot;第一次电话沟通结果&quot;
+        select f057 &quot;孵化平台&quot;
+        text f058 &quot;7.31跟进（鹤）&quot;
+        number f059 &quot;总视频数&quot;
+        text f060 &quot;您的手机联系方式（重要，上课的唯一凭证）&quot;
+        text f061 &quot;汇总时间&quot;
+        select f062 &quot;隐私信息收集声明&quot;
+        text f063 &quot;是否签约&quot;
+        text f064 &quot;周进度12/11&quot;
+        select f065 &quot;是否需要代表辅助录制&quot;
+        text f066 &quot;0818再备注&quot;
+        text f067 &quot;更新代表反馈-wyf&quot;
+        text f068 &quot;是否认证&quot;
+        text f069 &quot;周-发布日常内容数量&quot;
+        number f070 &quot;当前粉丝数&quot;
+        text f071 &quot;取消扶持原因&quot;
+        number f072 &quot;抖音初始粉丝量&quot;
+        formula f073 &quot;近30日已发布链接数&quot;
+        formula f074 &quot;抖音粉丝总增长&quot;
+        text f075 &quot;8.31-9.6进度&quot;
+        text f076 &quot;0911数据&quot;
+        select f077 &quot;高级权限&quot;
+        select f078 &quot;您当前的全网粉丝量为哪个区间？&quot;
+        text f079 &quot;7.30跟进（鹤）&quot;
+        text f080 &quot;9.1进度&quot;
+        select f081 &quot;进度标签-项目协调&quot;
+        text f082 &quot;推进进度的反馈/医生状态备注&quot;
+        select f083 &quot;是否取消扶持&quot;
+        text f084 &quot;医生级别-0804备注&quot;
+        formula f085 &quot;视频累计播放量&quot;
+        link f086 &quot;剪辑负责人&quot;
+        formula f087 &quot;精选视频数&quot;
+        formula f088 &quot;本周已发布视频数&quot;
+        link f089 &quot;关联WYF执行监控&quot;
+        link f090 &quot;视频表已发布统计-关联报名医生&quot;
+        select f091 &quot;您的执业医院属于&quot;
+        text f092 &quot;医生状态反馈&quot;
+        datetime f093 &quot;最近粉丝更新时间&quot;
+        number f094 &quot;抖音粉丝周增长&quot;
+        text f095 &quot;抖音昵称&quot;
+        text f096 &quot;0911再备注-wyf&quot;
+        text f097 &quot;7.22跟进（鹤）&quot;
+        select f098 &quot;医生配合程度&quot;
+        text f099 &quot;具体进度（含脚本）-wyf&quot;
+        text f100 &quot;7.23跟进（鹤））——wyf已回复完&quot;
+        text f101 &quot;0902&quot;
+        select f102 &quot;是否签约抖音独家&quot;
+        text f103 &quot;周平均点赞&quot;
+        text f104 &quot;医生可录制的时间&quot;
+        select f105 &quot;联盟认可程度&quot;
+        select f106 &quot;课程权限&quot;
+        select f107 &quot;您的职称&quot;
+        select f108 &quot;配合度（文案负责人填）&quot;
     }
     monitor[&quot;W执行监控&quot;] {
         id 源记录标识 PK
-        text 作品标题
-        text 作品进度
-        datetime 预计发布时间
+        formula f001 &quot;项目名称&quot;
+        text f002 &quot;运营&quot;
+        text f003 &quot;30日累积点赞数&quot;
+        text f004 &quot;剪辑&quot;
+        text f005 &quot;创建时间&quot;
+        text f006 &quot;作品ID&quot;
+        text f007 &quot;作品展示名称&quot;
+        text f008 &quot;选题确认&quot;
+        text f009 &quot;旧项目关联（空）&quot;
+        text f010 &quot;作品抖音ID&quot;
+        text f011 &quot;作品进度&quot;
+        text f012 &quot;创建人&quot;
+        text f013 &quot;精选情况&quot;
+        text f014 &quot;剪辑工作台状态排序&quot;
+        text f015 &quot;剪辑工作台日期&quot;
+        text f016 &quot;运营姓名&quot;
+        text f017 &quot;录制完成时间&quot;
+        text f018 &quot;作品脚本&quot;
+        text f019 &quot;作品大纲&quot;
+        text f020 &quot;父记录 2&quot;
+        text f021 &quot;作品状态展现&quot;
+        link f022 &quot;关联医生视频&quot;
+        text f023 &quot;旧作者关联（空）&quot;
+        text f024 &quot;文案&quot;
+        text f025 &quot;创作者负责人&quot;
+        text f026 &quot;父记录 3&quot;
+        text f027 &quot;3日累积点赞数&quot;
+        text f028 &quot;作品数量&quot;
+        link f029 &quot;作者关联&quot;
+        text f030 &quot;仿写视频链接&quot;
+        text f031 &quot;旧项目名称（空）&quot;
+        link f032 &quot;项目关联&quot;
+        datetime f033 &quot;预计发布时间&quot;
+        text f034 &quot;备注&quot;
+        text f035 &quot;拍摄日期&quot;
+        text f036 &quot;播放量&quot;
+        text f037 &quot;7日累积点赞数&quot;
+        text f038 &quot;作者展示名称&quot;
+        text f039 &quot;发布日期&quot;
+        text f040 &quot;剪辑完成时间&quot;
+        text f041 &quot;脚本确认&quot;
+        select f042 &quot;作品类型&quot;
+        text f043 &quot;作品链接&quot;
+        text f044 &quot;总点赞&quot;
+        text f045 &quot;剪辑姓名&quot;
+        text f046 &quot;作品发布渠道&quot;
+        text f047 &quot;作品标题&quot;
+        text f048 &quot;父记录&quot;
+        text f049 &quot;最后更新时间&quot;
+        text f050 &quot;修改人&quot;
+        text f051 &quot;工作台同步ID&quot;
+        text f052 &quot;监控中&quot;
+        text f053 &quot;发布距今天数&quot;
+        text f054 &quot;文案姓名&quot;
     }
     project[&quot;商业项目管理表&quot;] {
         id 源记录标识 PK
-        autonumber 项目ID
-        text 项目名称
-        text 企业客户
+        link f001 &quot;创建负责人&quot;
+        user f002 &quot;创建人&quot;
+        text f003 &quot;项目名称&quot;
+        created_at f004 &quot;创建时间&quot;
+        link f005 &quot;关联WYF执行监控&quot;
+        auto_number f006 &quot;项目ID&quot;
+        text f007 &quot;企业客户&quot;
+        link f008 &quot;作品关联&quot;
     }
     staff[&quot;工作人员管理表&quot;] {
         id 源记录标识 PK
-        autonumber 员工ID
-        select 职能范围
-        select 可接作品级别
+        text f001 &quot;姓名&quot;
+        link f002 &quot;医生视频表 2&quot;
+        link f003 &quot;负责运营报名医生&quot;
+        formula f004 &quot;员工展示名称&quot;
+        user f005 &quot;对应员工&quot;
+        auto_number f006 &quot;员工ID&quot;
+        link f007 &quot;视频表已发布统计-文案负责人&quot;
+        link f008 &quot;负责剪辑报名医生&quot;
+        select f009 &quot;可接作品级别&quot;
+        link f010 &quot;父记录&quot;
+        select f011 &quot;职能范围&quot;
+        link f012 &quot;负责商业项目&quot;
+        link f013 &quot;负责文案报名医生&quot;
+        link f014 &quot;负责运营视频&quot;
+        link f015 &quot;视频表已发布统计-剪辑负责人&quot;
     }
 
     video }o..o{ doctor : &quot;作者／报名医生及来源查找&quot;
@@ -450,4 +1168,13 @@ tr:target{background:#deede6!important}
 </main><script>
 function revealSample() {const item=document.getElementById(location.hash.slice(1));if(!item)return;let group=item.closest('details');while(group){group.open=true;group=group.parentElement.closest('details')}if(item.matches('details')||item.closest('details'))item.scrollIntoView()}
 addEventListener('hashchange',revealSample);revealSample();
+
+document.querySelectorAll('button.diagram-zoom').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const figure=document.getElementById(button.dataset.diagram);
+    const active=figure.classList.toggle('is-natural');
+    button.setAttribute('aria-pressed',String(active));
+    button.textContent=active?'适应宽度':'按原尺寸查看';
+  });
+});
 </script></body></html>

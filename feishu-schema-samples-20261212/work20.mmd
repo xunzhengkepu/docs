@@ -1,52 +1,189 @@
 erDiagram
-    direction TB
+    direction LR
+    %% f001 起按飞书原字段顺序排列，右侧是原字段名。
     %% 同一对表合为一条线。查找按字段取值匹配，关联基数按单字段配置读。
     work["作品信息库"] {
         id 源记录标识 PK
-        autonumber 作品ID
-        text 作品标题
-        select 作品进度
-        text 作品抖音ID
-        datetime 发布日期
+        created_at f001 "创建时间"
+        number f002 "播放量"
+        formula f003 "创作者负责人"
+        formula f004 "作者展示名称"
+        link f005 "运营"
+        lookup f006 "30日累积点赞数"
+        link f007 "项目关联"
+        lookup f008 "7日累积点赞数"
+        link f009 "父记录 3"
+        datetime f010 "发布日期"
+        updated_at f011 "最后更新时间"
+        text f012 "作品标题"
+        text f013 "备注"
+        updated_by f014 "修改人"
+        text f015 "工作台同步ID"
+        created_by f016 "创建人"
+        formula f017 "作品数量"
+        lookup f018 "3日累积点赞数"
+        datetime f019 "拍摄日期"
+        link f020 "父记录 2"
+        select f021 "剪辑工作台日期"
+        link f022 "父记录"
+        formula f023 "剪辑姓名"
+        formula f024 "作品状态展现"
+        formula f025 "监控中"
+        number f026 "总点赞留档"
+        lookup f027 "总点赞"
+        link f028 "剪辑"
+        text f029 "作品大纲"
+        link f030 "作者关联"
+        auto_number f031 "作品ID"
+        select f032 "精选情况"
+        formula f033 "作品展示名称"
+        formula f034 "发布距今天数"
+        select f035 "作品发布渠道"
+        formula f036 "文案姓名"
+        text f037 "作品抖音ID"
+        formula f038 "患教项目负责人"
+        text f039 "作品脚本"
+        formula f040 "项目名称"
+        link f041 "文案"
+        formula f042 "剪辑工作台状态排序"
+        formula f043 "运营姓名"
+        formula f044 "作品链接"
+        select f045 "作品进度"
+        select f046 "作品类型"
     }
     creator["创作者信息库"] {
         id 源记录标识 PK
-        autonumber 医生ID
-        text 医生姓名
-        text 抖音ID
-        formula 医生展示名称
+        formula f001 "医生展示名称"
+        link f002 "作品信息库"
+        link f003 "运营负责人"
+        formula f004 "近7天发布视频数"
+        link f005 "创作者负责人"
+        lookup f006 "抖音名称"
+        lookup f007 "抖音粉丝数"
+        lookup f008 "7日新增粉丝数"
+        text f009 "抖音ID"
+        text f010 "医生姓名"
+        updated_at f011 "最后更新时间"
+        formula f012 "创作者负责人姓名"
+        text f013 "就职医院"
+        lookup f014 "抖音认证信息"
+        text f015 "科室"
+        lookup f016 "抖音获赞数"
+        select f017 "所属组织"
+        lookup f018 "日新增粉丝率"
+        formula f019 "剪辑负责人姓名"
+        updated_by f020 "修改人"
+        created_at f021 "创建时间"
+        text f022 "职称"
+        auto_number f023 "医生ID"
+        link f024 "文案负责人"
+        formula f025 "文案负责人姓名"
+        link f026 "剪辑负责人"
+        select f027 "合作类型"
+        lookup f028 "日新增粉丝数"
+        number f029 "月度更新目标条数"
+        lookup f030 "7日新增粉丝率"
+        lookup f031 "抖音作品数"
+        created_by f032 "创建人"
+        formula f033 "抖音主页链接"
     }
     staff["工作人员管理表"] {
         id 源记录标识 PK
-        autonumber 员工ID
-        select 职能范围
-        select 当前状态
+        text f001 "姓名"
+        select f002 "可接作品级别"
+        select f003 "职能范围"
+        select f004 "当前状态"
+        link f005 "负责运营作品"
+        link f006 "父记录"
+        link f007 "负责剪辑创作者"
+        link f008 "负责沟通创作者"
+        user f009 "对应员工"
+        auto_number f010 "员工ID"
+        link f011 "创作者负责人"
+        link f012 "负责文案作品"
+        link f013 "负责剪辑作品"
+        formula f014 "总待完成作品数"
+        link f015 "负责文案创作者"
+        datetime f016 "入职日期"
+        formula f017 "员工展示名称"
     }
     project["商业项目管理表"] {
         id 源记录标识 PK
-        autonumber 项目ID
-        text 项目名称
-        text 企业客户
+        link f001 "作品关联"
+        text f002 "项目名称"
+        auto_number f003 "项目ID"
+        text f004 "企业客户"
     }
     videoDaily["抖音视频日度信息汇总"] {
         id 源记录标识 PK
-        text 视频编号
-        datetime 数据日期
-        datetime 发布时间
-        number 点赞量
+        formula f001 "发布天数"
+        datetime f002 "发布时间"
+        formula f003 "发布日期"
+        number f004 "转发量"
+        number f005 "点赞量"
+        datetime f006 "数据日期"
+        text f007 "视频编号"
+        number f008 "评论量"
+        auto_number f009 "记录ID"
+        datetime f010 "数据更新时间"
+        text f011 "博主名称"
+        number f012 "收藏量"
+        number f013 "播放量"
     }
     creatorDaily["创作者抖音日度信息"] {
         id 源记录标识 PK
-        text 博主ID
-        datetime 数据日期
-        number 粉丝数
-        number 获赞数
+        formula f001 "日粉丝增长率"
+        formula f002 "数据前日"
+        lookup f003 "创作者展示名称"
+        number f004 "粉丝数"
+        lookup f005 "前日获赞数"
+        formula f006 "新增粉丝数"
+        formula f007 "7日新增粉丝数"
+        lookup f008 "前7日粉丝数"
+        formula f009 "新增作品数"
+        number f010 "获赞数"
+        formula f011 "新增获赞数"
+        text f012 "博主ID"
+        formula f013 "7日粉丝增长率"
+        lookup f014 "前日作品数"
+        auto_number f015 "记录ID"
+        formula f016 "数据前7日"
+        lookup f017 "前日粉丝数"
+        datetime f018 "数据日期"
+        datetime f019 "数据更新时间"
+        number f020 "作品数"
+        text f021 "博主名称"
     }
     creatorMonitor["科普视频-创作者数据监控"] {
         id 源记录标识 PK
-        text 博主编号
-        text 博主名称
-        text 认证信息
+        number f001 "新增评论量"
+        number f002 "关注数"
+        number f003 "弹幕量"
+        text f004 "链接"
+        number f005 "获赞总数"
+        number f006 "新增获赞数"
+        text f007 "ip属地"
+        datetime f008 "数据更新时间"
+        text f009 "博主主页"
+        number f010 "评论量"
+        text f011 "详情"
+        number f012 "转发量"
+        number f013 "粉丝数"
+        number f014 "新增粉丝数"
+        text f015 "博主编号"
+        text f016 "封面图链接"
+        text f017 "视频时长"
+        number f018 "收藏量"
+        number f019 "新增作品数"
+        text f020 "视频编号"
+        number f021 "新增点赞量"
+        text f022 "签名"
+        text f023 "认证信息"
+        number f024 "作品数"
+        number f025 "点赞量"
+        text f026 "博主名称"
+        text f027 "抖音号"
+        datetime f028 "发布时间"
     }
 
     work |o..o| creator : "作者关联"
