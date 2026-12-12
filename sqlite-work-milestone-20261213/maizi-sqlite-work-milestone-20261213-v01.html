@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="麦子 SQLite 业务后端首个里程碑。六个合成场景核对改派、退回重提、轻改重发、同名视频和失败回滚，附首批表清单与复现命令。">
+<title>从改派到发布 · 麦子 SQLite 业务后端首轮验收</title>
+<style>
+:root{--paper:#f8f8f3;--ink:#182e2b;--muted:#506660;--line:#cdd8d0;--green:#066451;--pale:#e2efe7;--gold:#f3c57d;--deep:#103e37}
+*{box-sizing:border-box}
+html{scroll-padding-top:78px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,91%);margin:auto}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible{outline:3px solid #b06a14;outline-offset:3px}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:20px 0;font-size:14px;gap:12px}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.05em}
+.meta{color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;align-items:center;padding:53px 0 46px}
+.kicker{font-size:14px;color:var(--green);letter-spacing:.08em;font-weight:700;margin:0 0 15px}
+h1,h2,h3,p,figure,ul,ol{margin:0}
+h1,h2,h3{line-height:1.32;text-wrap:balance}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(40px,5.1vw,70px);letter-spacing:.015em}
+h2{font-size:clamp(24px,3vw,32px);display:flex;gap:16px;align-items:baseline;margin-bottom:22px}
+h2 span{font:600 16px/1.4 ui-monospace,Consolas,monospace;color:var(--green);letter-spacing:.06em}
+h3{font-size:19px;margin:30px 0 12px}
+.lead{font-size:18px;margin-top:18px;max-width:32em}
+.note{font-size:14px;color:var(--muted);margin-top:15px}
+.summary{background:var(--deep);color:white;padding:24px 30px 22px;border-radius:14px}
+.summary>p{color:#c1dfd6;font-weight:600;font-size:14px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:17px 0;border-bottom:1px solid #48756a;padding-bottom:19px}
+.numbers strong{display:block;color:var(--gold);font-size:43px;line-height:1.16;letter-spacing:-.03em}
+.numbers small{font-size:14px;color:#d7ece5}
+.summary .result{color:white;font-size:15px;font-weight:400}
+nav{background:var(--paper);border-block:1px solid var(--line);position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0}
+nav a{text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{text-decoration:underline}
+section{padding:44px 0 46px;border-bottom:1px solid var(--line)}
+section>p{max-width:56em}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
+th,td{padding:15px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:600;background:#e8efe9;color:#35514b}
+td strong{color:var(--green)}
+.cases td:first-child{font-weight:700;width:20%}
+.cases td:nth-child(2){width:28%}
+.cases td:last-child{width:6em;color:var(--green);white-space:nowrap;font-weight:700}
+.cases td:first-child span{display:block;font-size:12px;letter-spacing:.06em;font-weight:500;color:var(--muted)}
+.timeline{padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:24px}
+.timeline li{padding:15px 4px 0 0;border-top:2px solid #7bb19e;font-size:15px}
+.timeline b{display:block;font-size:17px;margin-bottom:4px}
+.time{font:600 14px/1.6 ui-monospace,Consolas,monospace;display:block;color:var(--green);margin-bottom:6px}
+figure{background:#e8efe9;border-radius:10px;margin:0 0 24px;padding:22px 26px}
+figcaption{font-weight:700;margin-bottom:13px}
+.bar{display:flex;gap:3px;overflow:hidden;border-radius:5px}
+.bar div{background:var(--green);color:white;text-align:center;padding:12px 4px;font-weight:700}
+.bar div:first-child{flex:8 0 0}
+.bar div+div{flex:3 0 0;color:#4f350e;background:var(--gold)}
+.samples td:nth-child(3),.samples td:nth-child(4),.samples th:nth-child(3),.samples th:nth-child(4){text-align:right}
+.samples tfoot{background:#e8efe9;font-weight:700}
+.callout{border-left:4px solid var(--green);padding:12px 18px;background:var(--pale);margin-top:20px;font-size:15px}
+code,pre{font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+code{color:var(--green);overflow-wrap:anywhere}
+pre{background:#123d37;color:#edf8f1;padding:18px 22px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0}
+pre code{color:inherit}
+.tables td{padding-block:9px}
+.tables td:first-child{width:28%}
+.tables tr.start td{border-top:2px solid #95b2a6}
+ul,ol{padding-left:1.5em}
+li+li{margin-top:7px}
+.timeline li{margin-top:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.two h3:first-child{margin-top:0}
+footer{display:flex;justify-content:space-between;gap:15px;font-size:14px;padding:24px 0 40px;color:var(--muted)}
+@media(max-width:840px){
+.hero{grid-template-columns:1fr;gap:24px;padding:32px 0}
+.summary{padding:18px 23px}
+.numbers{margin:12px 0;padding-bottom:12px}
+.numbers strong{font-size:36px}
+.timeline{grid-template-columns:1fr 1fr}
+.two{grid-template-columns:1fr;gap:24px}
+nav{position:static;flex-wrap:wrap;justify-content:flex-start;gap:7px 24px}
+html{scroll-padding-top:12px}
+th,td{padding:12px 10px}
+}
+@media(max-width:640px){
+body{font-size:15px}
+header{align-items:flex-start;flex-direction:column;gap:4px;padding:15px 0}
+.lead{font-size:16px}
+h1{font-size:clamp(33px,10.5vw,52px)}
+h2{gap:10px;margin-bottom:16px}
+section{padding:32px 0}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 4px}
+.cases,.cases tbody,.cases tr,.cases td{display:block;width:100%!important}
+.cases thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.cases tr{padding:18px 0;border-top:1px solid var(--line)}
+.cases tr:last-child{padding-bottom:0}
+.cases td{padding:3px 0;border:none}
+.cases td:first-child{font-size:18px;margin-bottom:4px}
+.cases td:first-child span{display:inline;margin-right:9px}
+.cases td:nth-child(2):before,.cases td:nth-child(3):before{font-size:13px;color:var(--muted);margin-right:10px;font-weight:700}
+.cases td:nth-child(2):before{content:"预期"}
+.cases td:nth-child(3):before{content:"实测"}
+.cases td:last-child{font-size:13px;padding-bottom:0}
+.timeline{grid-template-columns:1fr;gap:15px}
+.timeline li{padding:0 0 0 14px;border-left:2px solid #7bb19e;border-top:none}
+figure{padding:15px 12px}
+.bar div{font-size:14px}
+.bar div span{display:block}
+.samples{font-size:13px}
+.samples td,.samples th{padding:10px 4px}
+.samples td:nth-child(1),.samples td:nth-child(3),.samples td:nth-child(4){white-space:nowrap}
+.samples th:last-child{width:33%}
+.tables td:first-child{width:39%}
+.tables td,.tables th{padding:10px 6px}
+.tables code{font-size:12px}
+pre{padding:14px}
+pre code{font-size:12px}
+footer{flex-wrap:wrap}
+}
+@media print{
+body{background:white;color:black;font-size:10pt}
+.wrap{width:100%}
+nav,footer a{display:none}
+.hero,section{padding:16px 0}
+h2,h3{break-after:avoid}
+tr,figure,pre,.timeline li{break-inside:avoid}
+.summary,figure,.bar div,pre{print-color-adjust:exact}
+}
+</style>
+</head>
+<body id="top">
+<div class="wrap">
+<header>
+  <div class="brand">
+    <svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true" fill="#066451">
+      <path d="M13 0 Q20 7 13 12 Q6 7 13 0 M2 7 Q11 7 12 16 Q3 16 2 7 M24 7 Q15 7 14 16 Q23 16 24 7 M2 16 Q11 16 12 25 Q3 25 2 16 M24 16 Q15 16 14 25 Q23 25 24 16"/>
+      <path d="M13 11 V29" stroke="#066451" stroke-width="1.8"/>
+    </svg>
+    麦子业务后端 <span class="meta">/ SQLite</span>
+  </div>
+  <div class="meta"><time datetime="2026-12-13">2026 年 12 月 13 日</time>　·　首个里程碑　·　v01</div>
+</header>
+<main>
+<div class="hero">
+  <div>
+    <p class="kicker">作品管理　/　合成数据验收报告</p>
+    <h1>从改派到发布</h1>
+    <p class="lead">首次投稿被退回，重提成功后仍是一个任务。原帖已公开，下架后轻改重发则另建任务，保留与前作的关系。</p>
+    <p class="note">仅在本地 SQLite 临时库验证。未接入生产，未迁移真实数据。</p>
+  </div>
+  <aside class="summary" aria-label="验收结果摘要">
+    <p>本轮实测</p>
+    <div class="numbers">
+      <div><strong>6 / 6</strong><small>业务场景符合预期</small></div>
+      <div><strong>31 / 31</strong><small>自动化测试通过</small></div>
+    </div>
+    <p class="result">六例连续运行两次，结果一致。重发案例内部合计 11,000 播放、110 赞。企业计件和应报流量待核定。</p>
+  </aside>
+</div>
+<nav aria-label="报告目录">
+  <a href="#cases">01　业务场景</a><a href="#timeline">02　发布过程</a>
+  <a href="#samples">03　流量核算</a><a href="#schema">04　表与视图</a>
+  <a href="#replay">05　复现方法</a><a href="#scope">06　后续工作</a>
+</nav>
+<section id="cases">
+  <h2><span>01</span>六个场景，逐项核对</h2>
+  <table class="cases" aria-label="各场景的预期与实测结果">
+    <thead><tr><th scope="col">业务场景</th><th scope="col">预期</th><th scope="col">数据库实测</th><th scope="col">核对</th></tr></thead>
+    <tbody>
+      <tr><td><span>01</span>改派后旧页再保存</td><td>两账号的科普负责人不变。改派重复提交只记一次，旧分工不能覆盖新决定。</td><td>两账号均由文案甲负责科普。09:10 运营甲把小王改派给小李，历史仅 <strong>1 条</strong>。剪辑和运营都看到小李、剪辑中、第 3 版。旧页保存被拒。</td><td>无差异</td></tr>
+      <tr><td><span>02</span>仅有计划和线索</td><td>可查计划。渠道、链接或视频编号都不能单独证明已公开。</td><td>抖音计划日为 12 月 12 日。只填计划时实发 <strong>0 条</strong>，补上未核实链接和编号后仍为 <strong>0 条</strong>，线索可回查。</td><td>无差异</td></tr>
+      <tr><td><span>03</span>退回后重提成功</td><td>保留第一次退回的原因。重复收到成功回执，也只登记一次实发。</td><td>第一次因“字幕需修改”退回，第二次上线。原回执重试、换消息编号再送后，仍为 <strong>1 个任务、2 次提交、1 条视频</strong>，仅 1 次上线事件。</td><td>无差异</td></tr>
+      <tr><td><span>04</span>下架后轻改重发</td><td>原作和重发分别建任务。每条视频只取最新有效采样。</td><td><strong>2 个任务、2 条视频</strong>。新任务能追溯到原任务和原帖。下架原帖保留 8,000 播放，新帖最新 3,000 播放，合计 <strong>11,000 播放、110 赞</strong>。</td><td>无差异</td></tr>
+      <tr><td><span>05</span>同名视频与纯自发</td><td>同名不合并，同一平台视频不能挂两项任务。自发视频按账号查询。</td><td>同一医生的两条同名视频各自保留，重复挂接被拒。另查到 1 条纯自发视频，任务和提交都为空。该例直接核实了 <strong>3 条实发</strong>，共 2 个任务、0 次本地提交。</td><td>无差异</td></tr>
+      <tr><td><span>06</span>改派中途发生故障</td><td>写入新分工和版本后阻断审计，整次操作应撤销。重开后能重试。</td><td>故障后和重开后均为<strong>小王、第 1 版、0 次改派</strong>。原请求重试后再重开为<strong>小李、第 2 版、1 次改派</strong>。</td><td>无差异</td></tr>
+    </tbody>
+  </table>
+  <p class="note">每例独立建库，数字只在同一案例内核对。人物称呼、账号、作品、回执和采样均为虚构，时间均为北京时间。</p>
+</section>
+<section id="timeline">
+  <h2><span>02</span>一次退回，两次提交</h2>
+  <p>第三例跟踪同一件模拟作品。12 月 10 日，从建单到运营确认进度共 65 分钟。</p>
+  <ol class="timeline">
+    <li><span class="time">09:00 — 09:20</span><b>建单与改派</b>09:00 建单，09:10 改派小李。09:20 小李把制作进度改为待发布。</li>
+    <li><span class="time">09:25 — 09:40</span><b>第一次提交被退回</b>09:25 登记抖音计划，09:30 提交，09:40 收到退回原因。虽有视频编号，作品从未公开。</li>
+    <li><span class="time">09:50 — 10:01</span><b>第二次提交上线</b>09:50 再次提交，10:00 核实公开。10:01 重送回执，实发仍为一条，内部进度仍为待发布。</li>
+    <li><span class="time">10:05</span><b>运营确认进度</b>运营单独将任务改为已发布，剪辑端读到同一状态。平台回执和员工的进度变更分别留证。</li>
+  </ol>
+</section>
+<section id="samples">
+  <h2><span>03</span>为什么合计是 11,000 播放</h2>
+  <figure>
+    <figcaption>第四例　两条视频的最新有效播放量</figcaption>
+    <div class="bar"><div><span>原帖</span> 8,000</div><div><span>重发</span> 3,000</div></div>
+    <p class="note">新帖的 3,000 是累计播放，已经包含此前的 2,000。下架前的原帖仍保留历史贡献。</p>
+  </figure>
+  <table class="samples" aria-label="重复报送后保留的三笔采样及合计">
+    <thead><tr><th scope="col">观察时刻</th><th scope="col">对象</th><th scope="col">播放</th><th scope="col">点赞</th><th scope="col">如何处理</th></tr></thead>
+    <tbody>
+      <tr><td>10:30</td><td>原帖</td><td>8,000</td><td>80</td><td>计入。11:00 下架后保留历史</td></tr>
+      <tr><td>12:10</td><td>重发</td><td>2,000</td><td>20</td><td>保留过程数据，已有更新观察</td></tr>
+      <tr><td>12:30</td><td>重发</td><td>3,000</td><td>30</td><td>计入该视频的最新有效值</td></tr>
+      <tr><td>12:30</td><td>重送</td><td>3,000</td><td>30</td><td>去重，未新增采样</td></tr>
+    </tbody>
+    <tfoot><tr><td>合计</td><td>2 条</td><td>11,000</td><td>110</td><td>保留 3 笔采样</td></tr></tfoot>
+  </table>
+  <p class="callout"><strong>企业交付仍待核定。</strong> 本例只核对账号内部数据。企业未约定计件和流量口径，因此没有生成交付件数或应报播放。</p>
+  <p class="note">同一天的多次观察分别保存。较早的样本即使晚到或数值更高，也不替代最新有效值。只要有一条视频某项指标缺数，账号该项合计就留空。明确采到的 0 仍是 0。</p>
+</section>
+<section id="schema">
+  <h2><span>04</span>首批 15 张表与 4 个视图</h2>
+  <p>本轮执行两版 SQL 迁移。第一版建立人员、分工与作品历史，第二版建立发布、重发关系与视频采样。表数包含建库入口维护的迁移登记表。</p>
+  <h3>每张表保存什么</h3>
+  <table class="tables" aria-label="首个里程碑实际建表清单">
+    <thead><tr><th scope="col">表名</th><th scope="col">用途</th></tr></thead>
+    <tbody>
+      <tr><td><code>doctors</code></td><td>医生档案，按稳定标识区分同名医生。</td></tr>
+      <tr><td><code>accounts</code></td><td>账号所属医生、平台和平台账号标识。一位医生可有多个账号。</td></tr>
+      <tr><td><code>employees</code></td><td>员工标识与显示名。同名不会取得彼此的权限。</td></tr>
+      <tr><td><code>assignments</code></td><td>医生科普负责人、逐件运营和剪辑分工，按生效时间保留历任。</td></tr>
+      <tr class="start"><td><code>works</code></td><td>一行一个制作任务。九列分别为编号、主医生、题名、内容类型、当前阶段、备注、版本号、创建时间和更新时间。</td></tr>
+      <tr><td><code>work_doctors</code></td><td>已核定作者与角色。主医生可留空，填入时须属于作者集合。</td></tr>
+      <tr><td><code>production_events</code></td><td>记录建单、改派、进度变更，以及版本和变更前后的值。</td></tr>
+      <tr><td><code>work_links</code></td><td>轻改重发指向前一任务和原视频，禁止自指和循环。</td></tr>
+      <tr class="start"><td><code>publication_plans</code></td><td>计划渠道、计划日、未经核实的链接和编号。</td></tr>
+      <tr><td><code>publish_attempts</code></td><td>每次提交对应的账号和任务，保留退回前取得的编号。</td></tr>
+      <tr><td><code>publications</code></td><td>已核实的平台视频、账号、来源分类及依据、实际发布时间与追踪截止时间。</td></tr>
+      <tr><td><code>publication_events</code></td><td>退回原因、上线核实、下架与恢复的证据。</td></tr>
+      <tr><td><code>video_samples</code></td><td>视频、来源、观察时间、有效性，以及播放、点赞、评论、收藏和转发。</td></tr>
+      <tr class="start"><td><code>change_log</code></td><td>来源、操作键、经办人、发生时间、记录时间和操作输入，供追溯及重试核对。</td></tr>
+      <tr><td><code>schema_migrations</code></td><td>已执行的迁移版本、脚本名、内容校验值和应用时间。</td></tr>
+    </tbody>
+  </table>
+  <h3>员工读取同一份进度</h3>
+  <ul>
+    <li><code>current_assignments</code> 按生效时间给出当前分工，补录较早的任期不会覆盖现任。</li>
+    <li><code>work_overview</code> 供剪辑与运营共用，显示同一任务的当前人员、阶段和版本。</li>
+    <li><code>attempt_details</code> 逐次列出提交结果和退回原因。</li>
+    <li><code>video_details</code> 给出每条视频当前的公开状态与最新有效采样。</li>
+  </ul>
+</section>
+<section id="replay">
+  <h2><span>05</span>怎样复现实测结果</h2>
+  <p>在业务后端项目根目录使用 PowerShell 和项目虚拟环境。此次使用 Python 3.14.0、SQLite 3.50.4，仅依赖标准库。公开文档仓库只提供本报告，运行命令需要对应的本地后端代码。</p>
+  <h3>运行案例和自动化测试</h3>
+  <pre><code>.\.venv\Scripts\python.exe -X utf8 -m tests.scenarios
+.\.venv\Scripts\python.exe -X utf8 -m unittest discover -v</code></pre>
+  <p>首条命令逐项输出预期和实测，第二条运行完整测试。两条命令都使用隔离临时库，运行后自动清理。前五例分别在内存库与磁盘临时库验证，第六例使用磁盘临时库验证关库重开。</p>
+  <h3>单独建立空开发库</h3>
+  <pre><code>.\.venv\Scripts\python.exe -X utf8 -m maizi init .\runtime\work-dev.sqlite</code></pre>
+  <p>仅在需要保留本地开发库时使用。连续执行两次后仍为版本 002，15 张表、0 条任务。建库命令不写入模拟案例。</p>
+  <h3>本轮交付与核查</h3>
+  <ul>
+    <li><code>maizi/migrations/</code> 保存两版建表脚本。<code>maizi/db.py</code> 在每个连接上开启并检查外键，拒绝重写已执行的迁移。故意让升级中途出错，表、数据与版本号一起回滚。</li>
+    <li><code>maizi/</code> 提供本地业务读写与查询。改派、变更进度与各自的审计在同一事务完成。两个独立连接验证旧页保存被拒，越权修改与覆盖历史被拦截。</li>
+    <li><code>tests/scenarios.py</code> 保存六个合成场景及预期。重新打开重发案例库并重复迁移后，外键检查有 0 条异常，完整性检查结果为 <code>ok</code>。</li>
+    <li><code>README.md</code> 提供开发环境说明和运行命令。验收报告汇总实测、边界和下一步。</li>
+  </ul>
+</section>
+<section id="scope">
+  <h2><span>06</span>适用范围与后续工作</h2>
+  <div class="two">
+    <div>
+      <h3>当前本地约定</h3>
+      <ul>
+        <li>建单人担任该作品的运营。当前剪辑与运营可以改进度，运营负责改派及登记发布。改派后，原剪辑失去该任务的查看和修改权限。</li>
+        <li>同一医生两个账号共用一位科普负责人。同一生效时刻遇到不同人选时拒绝后一次写入，留待核对。</li>
+        <li>请求按来源与操作键识别。重试保留原发生时间和参数。业务时间带时区。</li>
+        <li>暂按同一任务可在不同账号首发、同一账号再次公开新视频另建任务处理。来源分别保留项目安排、纯自发和待核，项目安排须有依据。</li>
+        <li>仅有链接先存线索。已核实公开但缺首发时刻时留空，可凭核实时刻证明之后的重发。已知实发时间时，默认追踪 30 天，不含截止时刻，期限可调整。</li>
+      </ul>
+    </div>
+    <div>
+      <h3>下一阶段建议</h3>
+      <ol>
+        <li><strong>稿件与成片。</strong> 按版本保存素材、审核意见和放行记录，验证修改后如何重新审核。</li>
+        <li><strong>排期与改期。</strong> 补齐占位、固定条件、顺延及改期历史，保留人工操作依据。</li>
+        <li><strong>项目与权限。</strong> 继续完成身份认证、项目归属、企业隔离和转联盟时的历史冻结验证。</li>
+      </ol>
+      <h3>仍未实施</h3>
+      <p>培训记录、账号采样、精选率、定时采集、企业交付与结算、旧字段映射和公式重算仍待开发。档案使用合成资料，内部核对查询仅限受信任的本地调用者。尚未提供业务网页、常驻服务或外部同步。</p>
+    </div>
+  </div>
+  <p class="callout"><strong>验收范围仅限合成数据。</strong> 未访问生产数据库、飞书、微信或云端业务系统，未迁移真实数据，也未开展真实样本对账、部署或正式切换。</p>
+</section>
+</main>
+<footer><span>麦子业务后端　·　合成数据验收　·　2026-12-13 v01</span><a href="#top">返回顶部 ↑</a></footer>
+</div>
+</body>
+</html>

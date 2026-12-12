@@ -9,6 +9,8 @@
 
 ## 当前正式版本
 
+- [麦子 SQLite 业务后端首个里程碑（2026-12-13 v01，6 个合成场景、31 项自动化测试，未接入生产）](https://xunzhengkepu.github.io/docs/sqlite-work-milestone-20261213/maizi-sqlite-work-milestone-20261213-v01.html) · [HTML 源文件](./sqlite-work-milestone-20261213/maizi-sqlite-work-milestone-20261213-v01.html)
+
 - [各项目实际部署架构与技术选型取舍（2026-11-03 v01，16 图、54 步、40 项取舍）](./project-architecture-20261103/maizi-project-architecture-and-tradeoffs-20261103-v01.html) · [GitHub Mermaid 文档](./project-architecture-20261103/maizi-project-architecture-and-tradeoffs-20261103-v01.md)
 
 - [微信附件获取与上传下载可靠性复盘（2026-11-03 v02，27 类旧问题逐项状态＋8 项新增发现，含未恢复阻塞）](./attachment-reliability-20261103/maizi-attachment-reliability-review-20261103-v02.html)
