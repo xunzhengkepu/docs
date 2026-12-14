@@ -9,6 +9,8 @@
 
 ## 当前正式版本
 
+- [麦子业务库 v7 · 架构与字段（2026-12-15 v01，48 张设计表、88 个现有列、1,739 个来源字段位置）](https://xunzhengkepu.github.io/docs/sqlite-schema-20261215/maizi-business-schema-v7-20261215-v01.html) · [Mermaid 与逐表说明](./sqlite-schema-20261215/maizi-business-schema-v7-20261215-v01.md) · [下载公开版 Excel](https://xunzhengkepu.github.io/docs/sqlite-schema-20261215/maizi-business-schema-v7-20261215-v01.xlsx)
+
 - [麦子 SQLite 业务后端首个里程碑（2026-12-13 v01，6 个合成场景、31 项自动化测试，未接入生产）](https://xunzhengkepu.github.io/docs/sqlite-work-milestone-20261213/maizi-sqlite-work-milestone-20261213-v01.html) · [HTML 源文件](./sqlite-work-milestone-20261213/maizi-sqlite-work-milestone-20261213-v01.html)
 
 - [各项目实际部署架构与技术选型取舍（2026-11-03 v01，16 图、54 步、40 项取舍）](./project-architecture-20261103/maizi-project-architecture-and-tradeoffs-20261103-v01.html) · [GitHub Mermaid 文档](./project-architecture-20261103/maizi-project-architecture-and-tradeoffs-20261103-v01.md)
