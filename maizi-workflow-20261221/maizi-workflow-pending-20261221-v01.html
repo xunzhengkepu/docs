@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<title>工作流待核对明细 · 科普麦子</title>
+<link rel="stylesheet" href="./maizi-workflow-20261221-v01.css">
+<script src="./maizi-workflow-20261221-v01.js" defer></script>
+</head><body data-view="pending">
+<main>
+<header><div class="brand"><b>麦</b>科普麦子<span>工作流核对</span></div><div class="buttons"><span id="mode" class="badge">脱敏版</span><button id="open">查看完整信息</button></div></header>
+<div class="title"><div><h1 id="title">工作流待核对明细</h1><p class="sub">2026 年 12 月 21 日　07:59:30 – 08:46:28（北京时间） · 50 个群 · v01</p></div>
+<a id="other" class="other" href="./maizi-workflow-repair-20261221-v01.html">完整修复与验证记录　→</a></div>
+<div id="metrics"><div><span>未结交接事件</span><b>276</b><small>267 条待核对，9 条等待原件</small></div><div><span>本次关闭</span><b>26</b><small>起始 302 条，新增 0 条</small></div><div><span>飞书进度已回读</span><b>6</b><small>原表 5 条，信达 1 条</small></div><div><span>视频原件已核验</span><b>3</b><small>共 2.74 GB，1 条推进至待剪辑</small></div></div>
+<p id="explain" class="notice"></p>
+<noscript>请在浏览器中开启 JavaScript 以使用报告筛选和查看完整信息。</noscript>
+<section id="pending" hidden>
+<nav id="tabs" aria-label="核对表"></nav>
+<section class="paper"><h2 id="name"></h2><p id="tip" class="sub"></p>
+<div class="controls"><select id="doctor" aria-label="按医生筛选"></select><input type="search" id="search" aria-label="搜索记录" autocomplete="off"><button id="reset">清除筛选</button></div>
+<div id="cats" class="buttons"></div>
+<div class="split"><span id="range" class="sub" aria-live="polite"></span><div class="buttons"><button id="prev">上一页</button><span id="position"></span><button id="next">下一页</button></div></div>
+<div class="scroll" id="scroll" tabindex="0"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div>
+</section>
+<details><summary>核对范围及统计口径</summary><div id="scope"></div></details>
+</section>
+<section id="repair" hidden>
+<div class="pair">
+<article class="paper"><div class="eyebrow">01　附件台账</div><h2>队列恢复，隔离损坏记录</h2>
+<p>有 1 条微信原生观测缓存的 260 字节全部为零。未找到同一事件可还原的副本，已将原文件原样隔离，未推测填写缺失内容。</p><p>原进程继续运行。截至本次核对，隔离后已有 <strong>118 条</strong>新观测入库，原生观测队列错误和积压均为 0。</p></article>
+<article class="paper"><div class="eyebrow">02　交接与来源核对</div><h2>26 条旧事件已关闭</h2>
+<p>12 条旧交接已有后续判断，9 条核实为单篇稿件，3 条为非作品材料，1 条完成视频交接，另有 1 条微信撤回。单篇稿件的版本与归属单独核实。</p>
+<p>另有 7 条已撤回且未关联任务的文件待办已关闭，14 篇合稿补齐了任务来源凭据。两类结果均单列。</p></article>
+</div>
+<article class="paper"><div class="eyebrow">03　真实业务回读</div><h2>视频、稿件与飞书状态</h2><p class="sub">6 条进度更新回读一致。3 条已发布作品保留人工终态，均未发起写入。</p>
+<div class="scroll"><table><thead><tr><th>医生</th><th>消息</th><th>回读结果</th></tr></thead><tbody id="done"></tbody></table></div><p id="hold"></p></article>
+<article class="paper"><div class="eyebrow">04　待核对事项</div><h2>未结事件按原因分布</h2><p>原 18 群、飞书 2.0 的 13 群和信达 19 群按各自正式接入时间统计。点击分类即可筛选明细。</p><div class="reasons" id="counts"></div><p id="senders"></p><p>9 条原件中，6 条请求已向微信提交，继续观察文件。另有 1 条超过 2 GiB 上限、1 条文件缺少可读索引、1 条为分享链接。</p></article>
+<article class="paper"><div class="eyebrow">05　部署与验证</div><h2>本机修复与回归验证</h2><p id="rule"></p><p id="build"></p><div class="scroll"><table><thead><tr><th>检查项目</th><th>结果</th></tr></thead><tbody id="tests"></tbody></table></div>
+<p>独立测试库已停止，临时环境已清理。本次发布仅包含两份文档。修复代码在本机主线提交，核对时远端主线为 51cd44f，未推送修复代码，也未运行远端 CI。</p>
+<p class="sub">数据来自微信本地归档、原生消息、PostgreSQL、附件台账、下载与转写凭据和飞书独立回读。原始证据、运行配置、日志和附件保留在本机。</p></article>
+<details><summary>历史范围、保护项与采样说明</summary><div id="more"></div></details></section>
+<footer>科普麦子 · 2026-12-21 v01 <span>本页为核对时的快照，后续后台结果可能变化。</span></footer>
+</main>
+<dialog id="unlock"><form id="unlockForm"><h2>查看完整信息</h2><p>输入随报告单独提供的访问码，显示医生姓名、消息编号与文件名。两页可在当前标签页内切换。</p>
+<label for="pass">访问码</label><input type="password" id="pass" autocomplete="off" autocorrect="off" spellcheck="false" required maxlength="80"><p role="status" id="msg"></p>
+<div class="buttons"><button type="button" id="cancel">取消</button><button class="accent" type="submit" id="go">查看完整版</button></div><small>访问码仅用于在浏览器中打开报告，刷新后恢复脱敏显示。</small></form></dialog>
+</body></html>
