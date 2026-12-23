@@ -12,8 +12,9 @@
 - [科普麦子 · 工作流待核对明细（2026-12-21 v01）](https://xunzhengkepu.github.io/docs/maizi-workflow-20261221/maizi-workflow-pending-20261221-v01.html) · 支持按医生、类别和记录筛选
 - [科普麦子 · 附件台账与工作流完整修复记录（2026-12-21 v01）](https://xunzhengkepu.github.io/docs/maizi-workflow-20261221/maizi-workflow-repair-20261221-v01.html) · 修复范围、业务回读与验证结果
 
-- [麦子业务库 v19 与文案工作台（2026-12-23 v01）](https://xunzhengkepu.github.io/docs/business-schema-v19-20261223/maizi-business-schema-v19-20261223-v01.html) · [HTML 源文件](./business-schema-v19-20261223/maizi-business-schema-v19-20261223-v01.html)
-  单页含 27 张 Mermaid 图、87 张表、738 个字段和 85 个视图。可试用虚构数据工作台，查阅六个只读接口、飞书 2.0 的 161 件作品核对结果、v18 到 v19 的变化及隔离验证。
+- [麦子业务库 v19 · PostgreSQL、API 设计与文案工作台（2026-12-24 v01）](https://xunzhengkepu.github.io/docs/business-schema-v19-20261224/maizi-business-schema-v19-20261224-v01.html) · [HTML 源文件](./business-schema-v19-20261224/maizi-business-schema-v19-20261224-v01.html)
+  [数据字典](https://xunzhengkepu.github.io/docs/business-schema-v19-20261224/maizi-business-schema-v19-20261224-v01.html#dictionary) · [API 合同与 OpenAPI 下载](https://xunzhengkepu.github.io/docs/business-schema-v19-20261224/maizi-business-schema-v19-20261224-v01.html#access) · [工作台演示](https://xunzhengkepu.github.io/docs/business-schema-v19-20261224/maizi-business-schema-v19-20261224-v01.html#desk) · [16 件进度复核](https://xunzhengkepu.github.io/docs/business-schema-v19-20261224/maizi-business-schema-v19-20261224-v01.html#recheck)
+  单页包含 27 张 Mermaid 图、87 张表、738 个字段、85 个视图及其 1,104 个输出列类型。六个只读接口附虚构请求与响应，页面可导出结构字典和 OpenAPI 3.1。同步结果来自隔离演练。
 
 - [麦子业务库 v18 · PostgreSQL 架构、字段与可靠性验证（2026-12-22 v01）](https://xunzhengkepu.github.io/docs/business-schema-v18-20261222/maizi-business-schema-v18-20261222-v01.html) · [HTML 源文件](./business-schema-v18-20261222/maizi-business-schema-v18-20261222-v01.html)
   保留 v18 供版本对照。页面含 25 张 Mermaid 图、87 张表与 738 个字段、80 个视图、逐表对照 v17、修复说明和隔离库验证。
@@ -73,6 +74,9 @@
 - [AI 健康项目架构图](./ai-health-mermaid-strucutre.html)
 
 ## 历史正式版本
+
+- [麦子业务库 v19 与文案工作台（2026-12-23 v01）](https://xunzhengkepu.github.io/docs/business-schema-v19-20261223/maizi-business-schema-v19-20261223-v01.html) · [HTML 源文件](./business-schema-v19-20261223/maizi-business-schema-v19-20261223-v01.html)
+  单页含 27 张 Mermaid 图、87 张表、738 个字段和 85 个视图。可试用虚构数据工作台，查阅六个只读接口、飞书 2.0 的 161 件作品核对结果、v18 到 v19 的变化及隔离验证。
 
 - [微信附件获取与上传下载可靠性复盘（2026-11-03 v01，27 类问题与改进验收）](./attachment-reliability-20261103/maizi-attachment-reliability-review-20261103-v01.html) · [GitHub Mermaid 文档](./attachment-reliability-20261103/maizi-attachment-reliability-review-20261103-v01.md)
 
