@@ -12,8 +12,11 @@
 - [科普麦子 · 工作流待核对明细（2026-12-21 v01）](https://xunzhengkepu.github.io/docs/maizi-workflow-20261221/maizi-workflow-pending-20261221-v01.html) · 支持按医生、类别和记录筛选
 - [科普麦子 · 附件台账与工作流完整修复记录（2026-12-21 v01）](https://xunzhengkepu.github.io/docs/maizi-workflow-20261221/maizi-workflow-repair-20261221-v01.html) · 修复范围、业务回读与验证结果
 
+- [麦子业务库 v19 与文案工作台（2026-12-23 v01）](https://xunzhengkepu.github.io/docs/business-schema-v19-20261223/maizi-business-schema-v19-20261223-v01.html) · [HTML 源文件](./business-schema-v19-20261223/maizi-business-schema-v19-20261223-v01.html)
+  单页含 27 张 Mermaid 图、87 张表、738 个字段和 85 个视图。可试用虚构数据工作台，查阅六个只读接口、飞书 2.0 的 161 件作品核对结果、v18 到 v19 的变化及隔离验证。
+
 - [麦子业务库 v18 · PostgreSQL 架构、字段与可靠性验证（2026-12-22 v01）](https://xunzhengkepu.github.io/docs/business-schema-v18-20261222/maizi-business-schema-v18-20261222-v01.html) · [HTML 源文件](./business-schema-v18-20261222/maizi-business-schema-v18-20261222-v01.html)
-  本系列按本次发布决定只展示 v18，旧版保留在 Git 历史中。页面含 25 张 Mermaid 图、87 张表与 738 个字段、80 个视图、逐表对照 v17、修复说明和隔离库验证。
+  保留 v18 供版本对照。页面含 25 张 Mermaid 图、87 张表与 738 个字段、80 个视图、逐表对照 v17、修复说明和隔离库验证。
 
 - [麦子 SQLite 业务后端首个里程碑（2026-12-13 v01，6 个合成场景、31 项自动化测试，未接入生产）](https://xunzhengkepu.github.io/docs/sqlite-work-milestone-20261213/maizi-sqlite-work-milestone-20261213-v01.html) · [HTML 源文件](./sqlite-work-milestone-20261213/maizi-sqlite-work-milestone-20261213-v01.html)
 
