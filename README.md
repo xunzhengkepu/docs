@@ -9,6 +9,9 @@
 
 ## 当前正式版本
 
+- [麦子业务库 v20 · PostgreSQL 数据库与飞书 2.0 迁移核对（2026-12-29 v01）](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html) · [HTML 源文件](./business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html)
+  [数据库结构](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html#design) · [18 表迁移](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html#migration) · [作品与 Task](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html#matches) · [改稿复核](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html#revisions) · [完整字段](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html#dictionary) · [验证与切换](https://xunzhengkepu.github.io/docs/business-migration-v20-20261229/maizi-business-migration-v20-20261229-v01.html#checks)
+
 - [科普麦子 · 工作流待核对明细（2026-12-21 v01）](https://xunzhengkepu.github.io/docs/maizi-workflow-20261221/maizi-workflow-pending-20261221-v01.html) · 支持按医生、类别和记录筛选
 - [科普麦子 · 附件台账与工作流完整修复记录（2026-12-21 v01）](https://xunzhengkepu.github.io/docs/maizi-workflow-20261221/maizi-workflow-repair-20261221-v01.html) · 修复范围、业务回读与验证结果
 
